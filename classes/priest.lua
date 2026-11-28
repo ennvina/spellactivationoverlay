@@ -393,6 +393,7 @@ local function registerClass(self)
 
     -- Items / Enchantments
     SAO:CreateRevelationEffect("revelation_priest", 1323377); -- 1323377 Priest buff
+    SAO:CreateInsightEffect("insight_priest", 1299796); -- 1299796 buff, shared by all classes
 end
 
 local function loadOptions(self)

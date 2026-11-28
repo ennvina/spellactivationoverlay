@@ -959,6 +959,7 @@ end
 
 local function registerItems(self)
     SAO:CreateRevelationEffect("revelation_mage", 1248808); -- 1248808 Mage buff
+    SAO:CreateInsightEffect("insight_mage", 1299796); -- 1299796 buff, shared by all classes
 end
 
 local function registerClass(self)
