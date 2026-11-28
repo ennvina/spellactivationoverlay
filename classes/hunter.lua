@@ -324,6 +324,7 @@ local function registerClass(self)
 
     -- Enchantments
     SAO:CreateRevelationEffect("revelation_hunter", 1323410); -- 1323410 Hunter buff
+    SAO:CreateInsightEffect("insight_hunter", 1299796); -- 1299796 buff, shared by all classes
 end
 
 SAO.Class["HUNTER"] = {

@@ -445,6 +445,7 @@ local function registerClass(self)
     self:RegisterAuraEyeOfGruul("eye_of_gruul_shaman", 37722); -- 37722 = Shaman buff
     self:RegisterAuraSoulPreserver("soul_preserver_shaman", 60515); -- 60515 = Shaman buff
     self:CreateRevelationEffect("revelation_shaman", 1323418); -- 1323418 Shaman buff
+    self:CreateInsightEffect("insight_shaman", 1299796); -- 1299796 buff, shared by all classes
 end
 
 local function loadOptions(self)

@@ -127,6 +127,9 @@ SAO.defaults = {
                 [1323400] = { -- Revelation (Forever)
                     [0] = true,
                 },
+                [1299796] = { -- Insight (Forever)
+                    [0] = true,
+                },
             },
             glow = {
                 [2912] = { -- Starfire (Season of Discovery, Wrath+)
@@ -218,6 +221,9 @@ SAO.defaults = {
                     [5] = true,
                 },
                 [1323410] = { -- Revelation (Forever)
+                    [0] = true,
+                },
+                [1299796] = { -- Insight (Forever)
                     [0] = true,
                 },
             },
@@ -318,6 +324,9 @@ SAO.defaults = {
                     [0] = true,
                 },
                 [1248808] = { -- Revelation (Forever)
+                    [0] = true,
+                },
+                [1299796] = { -- Insight (Forever)
                     [0] = true,
                 },
             },
@@ -436,6 +445,9 @@ SAO.defaults = {
                     [3] = true,
                 },
                 [1323419] = { -- Revelation (Forever)
+                    [0] = true,
+                },
+                [1299796] = { -- Insight (Forever)
                     [0] = true,
                 },
             },
@@ -577,6 +589,9 @@ SAO.defaults = {
                     [0] = true,
                 },
                 [1323377] = { -- Revelation (Forever)
+                    [0] = true,
+                },
+                [1299796] = { -- Insight (Forever)
                     [0] = true,
                 },
             },
@@ -732,6 +747,9 @@ SAO.defaults = {
                 [1323418] = { -- Revelation (Forever)
                     [0] = true,
                 },
+                [1299796] = { -- Insight (Forever)
+                    [0] = true,
+                },
             },
             glow = {
                 [17364] = { -- Stormstrike (Forever)
@@ -833,6 +851,9 @@ SAO.defaults = {
                     [0] = false,
                 },
                 [1323392] = { -- Revelation (Forever)
+                    [0] = true,
+                },
+                [1299796] = { -- Insight (Forever)
                     [0] = true,
                 },
             },

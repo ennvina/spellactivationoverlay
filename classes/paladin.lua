@@ -473,6 +473,7 @@ local function registerClass(self)
 
     -- Enchantments
     SAO:CreateRevelationEffect("revelation_paladin", 1323419); -- 1323419 Paladin buff
+    SAO:CreateInsightEffect("insight_paladin", 1299796); -- 1299796 buff, shared by all classes
 end
 
 local function loadOptions(self)
