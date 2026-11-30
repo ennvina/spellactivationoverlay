@@ -3,17 +3,17 @@
 ## General
 ### Spell Alerts
 Spell Alerts which use generic visuals, such as weapon enchantments, now have specific colors for specific effects
-- **Red = Damage**
+- :red_circle:  **Red = Damage**
   - Warm and aggressive, suggesting fire and impact
-- **Green = Healing**
+- :green_circle:  **Green = Healing**
   - Evokes health bar color and is commonly associated with nature and recovery
-- **Blue = Mana Regeneration**
+- :blue_circle:  **Blue = Mana Regeneration**
   - Evokes mana bar color and is visually distinct from healing green
-- **Gold = Critical Strike**
+- :yellow_circle:  **Gold = Critical Strike**
   - Feels exceptional and rewarding, fitting a critical hit
-- **Silver = Defense**
+- :white_circle:  **Silver = Defense**
   - Suggests armor, shields and resilience
-- **Purple = Haste**
+- :purple_circle:  **Purple = Haste**
   - Gives speed-related effects a distinct color
 Currently, two of them are used: Gold for Revelation and Blue for Insight
 ## Classes
@@ -21,37 +21,37 @@ Currently, two of them are used: Gold for Revelation and Blue for Insight
 New Spell Alert
 - Weapon Enchantment: Insight (Forever)
 Updated Spell Alert
-- Weapon Enchantment: Revelation now uses a Gold color insteand of pink (Forever)
+- Weapon Enchantment: Revelation now uses a Gold color instead of pink (Forever)
 ### :hunter:  Hunter
 New Spell Alert
 - Weapon Enchantment: Insight (Forever)
 Updated Spell Alert
-- Weapon Enchantment: Revelation now uses a Gold color insteand of pink (Forever)
+- Weapon Enchantment: Revelation now uses a Gold color instead of pink (Forever)
 ### :mage~1:  Mage
 New Spell Alert
 - Weapon Enchantment: Insight (Forever)
 Updated Spell Alert
-- Weapon Enchantment: Revelation now uses a Gold color insteand of pink (Forever)
+- Weapon Enchantment: Revelation now uses a Gold color instead of pink (Forever)
 ### :paladin:  Paladin
 New Spell Alert
 - Weapon Enchantment: Insight (Forever)
 Updated Spell Alert
-- Weapon Enchantment: Revelation now uses a Gold color insteand of pink (Forever)
+- Weapon Enchantment: Revelation now uses a Gold color instead of pink (Forever)
 ### :priest:  Priest
 New Spell Alert
 - Weapon Enchantment: Insight (Forever)
 Updated Spell Alert
-- Weapon Enchantment: Revelation now uses a Gold color insteand of pink (Forever)
+- Weapon Enchantment: Revelation now uses a Gold color instead of pink (Forever)
 ### :shaman:  Shaman
 New Spell Alert
 - Weapon Enchantment: Insight (Forever)
 Updated Spell Alert
-- Weapon Enchantment: Revelation now uses a Gold color insteand of pink (Forever)
+- Weapon Enchantment: Revelation now uses a Gold color instead of pink (Forever)
 ### :warlock:  Warlock
 New Spell Alert
 - Weapon Enchantment: Insight (Forever)
 Updated Spell Alert
-- Weapon Enchantment: Revelation now uses a Gold color insteand of pink (Forever)
+- Weapon Enchantment: Revelation now uses a Gold color instead of pink (Forever)
 ## Contributors
 Shout-out to our amazing contributors
 - danktuaryinc, Lulizarti and pickuperast for suggesting Insight

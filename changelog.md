@@ -15,7 +15,7 @@ New Spell Alert for Weapon Enchantment: Insight (Forever)
 - Warlock
 
 Updated Spell Alerts
-- Revelation now uses a Gold color insteand of pink
+- Revelation now uses a Gold color instead of pink
 
 #### v3.1.1 (2026-11-28)
 
