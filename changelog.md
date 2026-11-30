@@ -3,7 +3,7 @@
 #### v3.1.2 (2026-11-xx)
 
 Thank you to our amazing contributors for helping out. Thanks!
-- danktuaryinc and Lulizarti for suggesting Insight
+- danktuaryinc, Lulizarti and pickuperast for suggesting Insight
 
 New Spell Alert for Weapon Enchantment: Insight (Forever)
 - Druid
@@ -13,6 +13,9 @@ New Spell Alert for Weapon Enchantment: Insight (Forever)
 - Priest
 - Shaman
 - Warlock
+
+Updated Spell Alerts
+- Revelation now uses a Gold color insteand of pink
 
 #### v3.1.1 (2026-11-28)
 
