@@ -1,6 +1,6 @@
 ## SpellActivationOverlay Changelog
 
-#### v3.1.2 (2026-11-xx)
+#### v3.1.2 (2026-11-30)
 
 Thank you to our amazing contributors for helping out. Thanks!
 - danktuaryinc, Lulizarti and pickuperast for suggesting Insight

@@ -52,9 +52,6 @@ New Spell Alert
 - Weapon Enchantment: Insight (Forever)
 Updated Spell Alert
 - Weapon Enchantment: Revelation now uses a Gold color insteand of pink (Forever)
-## Bug Fixes
-## Known Limitations
-## Miscellaneous
 ## Contributors
 Shout-out to our amazing contributors
 - danktuaryinc, Lulizarti and pickuperast for suggesting Insight

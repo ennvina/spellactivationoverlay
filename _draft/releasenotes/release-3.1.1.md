@@ -1,12 +1,8 @@
 # SpellActivationOverlay 3.1.1
 @here I am pleased to announce the newest release of SpellActivationOverlay, version 3.1.1
-## General
-## Classes
 ## Bug Fixes
 ### :warrior:  Warrior
 Overpower should no longer have false positives (Forever)
-## Known Limitations
-## Miscellaneous
 ## Contributors
 Shout-out to our amazing contributors
 - Tachey for testing and sharing feedback about Overpower
