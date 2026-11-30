@@ -73,3 +73,21 @@ function SAO:CreateRevelationEffect(label, spellID)
         }
     );
 end
+
+function SAO:CreateInsightEffect(label)
+    self:CreateEffect(
+        label,
+        SAO.FOREVER,
+        1299796, -- Insight (buff)
+        "aura",
+        {
+            overlay = {
+                texture = "genericarc_02",
+                position = "Left + Right (Flipped)", outer = 1,
+                color = { 220, 151, 96 },
+                pulse = false,
+                option = { subText = WEAPON_ENCHANTMENT },
+            },
+        }
+    );
+end

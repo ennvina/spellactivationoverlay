@@ -602,6 +602,7 @@ local function registerClass(self)
 
     -- Enchantments
     self:CreateRevelationEffect("revelation_warlock", 1323392); -- 1323392 Warlock buff
+    self:CreateInsightEffect("insight_warlock");
 end
 
 local function loadOptions(self)

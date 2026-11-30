@@ -124,6 +124,9 @@ SAO.defaults = {
                 [145162] = { -- Dream of Cenarius, Guardian (Mists of Pandaria)
                     [0] = true,
                 },
+                [1299796] = { -- Insight (Forever)
+                    [0] = true,
+                },
                 [1323400] = { -- Revelation (Forever)
                     [0] = true,
                 },
@@ -216,6 +219,9 @@ SAO.defaults = {
                 },
                 [19615] = { -- Frenzy (Mists of Pandaria)
                     [5] = true,
+                },
+                [1299796] = { -- Insight (Forever)
+                    [0] = true,
                 },
                 [1323410] = { -- Revelation (Forever)
                     [0] = true,
@@ -318,6 +324,9 @@ SAO.defaults = {
                     [0] = true,
                 },
                 [1248808] = { -- Revelation (Forever)
+                    [0] = true,
+                },
+                [1299796] = { -- Insight (Forever)
                     [0] = true,
                 },
             },
@@ -430,6 +439,9 @@ SAO.defaults = {
                     [0] = true,
                 },
                 [144595] = { -- Divine Crusader (Mists of Pandaria)
+                    [0] = true,
+                },
+                [1299796] = { -- Insight (Forever)
                     [0] = true,
                 },
                 [1311703] = { -- Echo of Command (Forever) representing Unsealed Wrath
@@ -574,6 +586,9 @@ SAO.defaults = {
                     [0] = true,
                 },
                 [1284536] = { -- Searing Light (Forever)
+                    [0] = true,
+                },
+                [1299796] = { -- Insight (Forever)
                     [0] = true,
                 },
                 [1323377] = { -- Revelation (Forever)
@@ -729,6 +744,9 @@ SAO.defaults = {
                     [8] = false,
                     [9] = true,
                 },
+                [1299796] = { -- Insight (Forever)
+                    [0] = true,
+                },
                 [1323418] = { -- Revelation (Forever)
                     [0] = true,
                 },
@@ -831,6 +849,9 @@ SAO.defaults = {
                 },
                 [108683] = { -- Fire and Brimstone (Mists of Pandaria)
                     [0] = false,
+                },
+                [1299796] = { -- Insight (Forever)
+                    [0] = true,
                 },
                 [1323392] = { -- Revelation (Forever)
                     [0] = true,
