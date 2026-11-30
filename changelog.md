@@ -1,6 +1,23 @@
 ## SpellActivationOverlay Changelog
 
-#### v3.1.1 (2026-11-xx)
+#### v3.1.2 (2026-11-xx)
+
+Thank you to our amazing contributors for helping out. Thanks!
+- danktuaryinc, Lulizarti and pickuperast for suggesting Insight
+
+New Spell Alert for Weapon Enchantment: Insight (Forever)
+- Druid
+- Hunter
+- Mage
+- Paladin
+- Priest
+- Shaman
+- Warlock
+
+Updated Spell Alerts
+- Revelation now uses a Gold color insteand of pink
+
+#### v3.1.1 (2026-11-28)
 
 Thank you to our amazing contributors for helping out. Thanks!
 - Tachey for testing and sharing feedback about Overpower

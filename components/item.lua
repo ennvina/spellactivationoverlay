@@ -64,9 +64,29 @@ function SAO:CreateRevelationEffect(label, spellID)
         "aura",
         {
             overlay = {
-                texture = "genericarc_02",
+                texture = SAO.Constants.OverlayGenericTextures.NextCast,
                 position = "Left + Right (Flipped)", outer = 1,
-                color = { 210, 145, 178 },
+                level = SAO.Constants.DefaultLevel + 1,
+                color = SAO.Constants.OverlayGenericColors.Crit,
+                pulse = false,
+                option = { subText = WEAPON_ENCHANTMENT },
+            },
+        }
+    );
+end
+
+function SAO:CreateInsightEffect(label)
+    self:CreateEffect(
+        label,
+        SAO.FOREVER,
+        1299796, -- Insight (buff)
+        "aura",
+        {
+            overlay = {
+                texture = SAO.Constants.OverlayGenericTextures.LongBuff,
+                position = "Left + Right (Flipped)", outer = 1,
+                level = SAO.Constants.DefaultLevel - 1,
+                color = SAO.Constants.OverlayGenericColors.Mana,
                 pulse = false,
                 option = { subText = WEAPON_ENCHANTMENT },
             },
