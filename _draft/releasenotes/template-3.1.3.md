@@ -5,6 +5,8 @@
 ### :mage~1:  Mage
 New Spell Alert
 - Wit's End (Forever)
+Updated Spell Alerts
+- Heating Up and Fingers of Frost stack a bit more nicely (Forever)
 ## Bug Fixes
 ## Known Limitations
 ## Miscellaneous

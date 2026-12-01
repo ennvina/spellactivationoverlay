@@ -5,6 +5,9 @@
 New Spell Alert
 - Mage's Wit's End (Forever)
 
+Updated Spell Alerts
+- Mage's Heating Up and Fingers of Frost stack a bit more nicely (Forever)
+
 #### v3.1.2 (2026-11-30)
 
 Thank you to our amazing contributors for helping out. Thanks!
