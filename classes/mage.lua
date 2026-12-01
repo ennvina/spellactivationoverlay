@@ -692,6 +692,18 @@ local function useClearcasting()
             overlay = { texture = "genericarc_05", position = "Left + Right (Flipped)", outer = 0.75, pulse = false, level = 7 },
         }
     );
+
+    SAO:CreateEffect(
+        "wits_end",
+        SAO.FOREVER,
+        1300140, -- Wit's End (buff)
+        "aura",
+        {
+            overlay = { texture = "genericarc_05", position = "Left + Right (Flipped)", outer = 0.6, pulse = false, level = 8,
+                color = SAO.Constants.OverlayGenericColors.Mana,
+            },
+        }
+    );
 end
 
 local function useFreezeDebuff()
