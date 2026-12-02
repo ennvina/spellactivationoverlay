@@ -1,6 +1,5 @@
 # SpellActivationOverlay 3.1.3
 @here I am pleased to announce the newest release of SpellActivationOverlay, version 3.1.3
-## General
 ## Classes
 ### :mage~1:  Mage
 New Spell Alert
@@ -8,9 +7,6 @@ New Spell Alert
 Updated Spell Alerts
 - Heating Up and Fingers of Frost stack a bit more nicely (Forever)
 - Heating Up now has an option for 1-2 and for 3 stacks (Forever)
-## Bug Fixes
-## Known Limitations
-## Miscellaneous
 ## Contributors
 Shout-out to our amazing contributors
 - mkdarker and vakos1 for suggesting Wit's End

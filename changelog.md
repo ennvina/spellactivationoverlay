@@ -1,6 +1,6 @@
 ## SpellActivationOverlay Changelog
 
-#### v3.1.3 (2026-12-xx)
+#### v3.1.3 (2026-12-02)
 
 Thank you to our amazing contributors for helping out. Thanks!
 - mkdarker and vakos1 for suggesting Wit's End
