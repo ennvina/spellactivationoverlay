@@ -842,13 +842,13 @@ local function useHeatingUpAndHotStreak()
             overlays = {
                 -- In Forever/Retail, 'stacks' determines is the minimum number of stacks, not the exact number
                 default = { texture = "hot_streak", position = "Left + Right (Flipped)" },
-                { stacks = 1, outer = -0.25, scale = 0.5, pulse = false, text = true , level = 2, color = { 200, 200, 200 }, option = false },
+                { stacks = 1, outer = -0.25, scale = 0.5, pulse = false, text = false, level = 2, color = { 200, 200, 200 }, option = false },
                 { stacks = 2, outer = -0.20, scale = 0.7, pulse = false, text = false, level = 3, color = { 222, 222, 222 }, option = {
                     subText = SAO:NbStacks(1,2), -- "1-2 Stacks"
                     setupHash = SAO:HashNameFromStacks(0),
                     testHash = { SAO:HashNameFromStacks(1), SAO:HashNameFromStacks(2) },
                 } },
-                { stacks = 3, outer = -0.15, scale = 0.9, pulse = true , text = false, level = 4, color = { 255, 255, 255 }, option = true },
+                { stacks = 3, outer = -0.15, scale = 0.9, pulse = true , text = true, level = 4, color = { 255, 255, 255 }, option = true },
             },
         }
     );
