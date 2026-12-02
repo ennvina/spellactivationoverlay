@@ -7,6 +7,7 @@ New Spell Alert
 
 Updated Spell Alerts
 - Mage's Heating Up and Fingers of Frost stack a bit more nicely (Forever)
+- Mage's Heating Up now has an option for 1-2 and for 3 stacks (Forever)
 
 #### v3.1.2 (2026-11-30)
 

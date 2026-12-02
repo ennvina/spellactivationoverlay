@@ -7,6 +7,7 @@ New Spell Alert
 - Wit's End (Forever)
 Updated Spell Alerts
 - Heating Up and Fingers of Frost stack a bit more nicely (Forever)
+- Heating Up now has an option for 1-2 and for 3 stacks (Forever)
 ## Bug Fixes
 ## Known Limitations
 ## Miscellaneous
