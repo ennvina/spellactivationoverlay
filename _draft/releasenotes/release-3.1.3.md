@@ -13,7 +13,9 @@ Updated Spell Alerts
 ## Miscellaneous
 ## Contributors
 Shout-out to our amazing contributors
-- 
+- mkdarker and vakos1 for suggesting Wit's End
+- DocZuluB for sharing feedback about Frostfire build
+- Fx for suggesting the dissociation between Heating Up stacks
 Thanks!
 
 As always, the latest release is available on [CurseForge](https://www.curseforge.com/wow/addons/spellactivationoverlay) / [GitHub](https://github.com/ennvina/spellactivationoverlay/releases/latest) / [Discord](https://discord.com/channels/1013194771969355858/1379111832207228938)

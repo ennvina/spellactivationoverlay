@@ -2,6 +2,11 @@
 
 #### v3.1.3 (2026-12-xx)
 
+Thank you to our amazing contributors for helping out. Thanks!
+- mkdarker and vakos1 for suggesting Wit's End
+- DocZuluB for sharing feedback about Frostfire build
+- Fx for suggesting the dissociation between Heating Up stacks
+
 New Spell Alert
 - Mage's Wit's End (Forever)
 
