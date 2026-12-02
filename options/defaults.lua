@@ -329,6 +329,9 @@ SAO.defaults = {
                 [1299796] = { -- Insight (Forever)
                     [0] = true,
                 },
+                [1300140] = { -- Wit's End (Forever)
+                    [0] = true,
+                },
             },
             glow = {
                 [11426] = { -- Ice Barrier (Forever)

@@ -1,5 +1,19 @@
 ## SpellActivationOverlay Changelog
 
+#### v3.1.3 (2026-12-xx)
+
+Thank you to our amazing contributors for helping out. Thanks!
+- mkdarker and vakos1 for suggesting Wit's End
+- DocZuluB for sharing feedback about Frostfire build
+- Fx for suggesting the dissociation between Heating Up stacks
+
+New Spell Alert
+- Mage's Wit's End (Forever)
+
+Updated Spell Alerts
+- Mage's Heating Up and Fingers of Frost stack a bit more nicely (Forever)
+- Mage's Heating Up now has an option for 1-2 and for 3 stacks (Forever)
+
 #### v3.1.2 (2026-11-30)
 
 Thank you to our amazing contributors for helping out. Thanks!

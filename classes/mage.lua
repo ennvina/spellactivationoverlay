@@ -692,6 +692,18 @@ local function useClearcasting()
             overlay = { texture = "genericarc_05", position = "Left + Right (Flipped)", outer = 0.75, pulse = false, level = 7 },
         }
     );
+
+    SAO:CreateEffect(
+        "wits_end",
+        SAO.FOREVER,
+        1300140, -- Wit's End (buff)
+        "aura",
+        {
+            overlay = { texture = "genericarc_05", position = "Left + Right (Flipped)", outer = 0.6, pulse = false, level = 8,
+                color = SAO.Constants.OverlayGenericColors.Mana,
+            },
+        }
+    );
 end
 
 local function useFreezeDebuff()
@@ -759,8 +771,8 @@ local function useFingersOfFrost()
             {
                 overlays = {
                     -- In Forever/Retail, 'stacks' determines is the minimum number of stacks, not the exact number
-                    { stacks = 1, texture = "frozen_fingers", position = "Left",            option = false },
-                    { stacks = 2, texture = "frozen_fingers", position = "Right (Flipped)", option = {
+                    { stacks = 1, texture = "frozen_fingers", position = "Left",            level = 1, option = false },
+                    { stacks = 2, texture = "frozen_fingers", position = "Right (Flipped)", level = 1, option = {
                         setupHash = hash0Stacks,
                         testHash = { hash1Stack, hash2Stacks }
                     } },
@@ -829,12 +841,14 @@ local function useHeatingUpAndHotStreak()
         {
             overlays = {
                 -- In Forever/Retail, 'stacks' determines is the minimum number of stacks, not the exact number
-                { stacks = 1, texture = "hot_streak", position = "Left + Right (Flipped)", scale = 0.5, pulse = false, text = true , level = 1, color = { 200, 200, 200 }, option = false },
-                { stacks = 2, texture = "hot_streak", position = "Left + Right (Flipped)", scale = 0.7, pulse = false, text = false, level = 2, color = { 222, 222, 222 }, option = false },
-                { stacks = 3, texture = "hot_streak", position = "Left + Right (Flipped)", scale = 0.9, pulse = true , text = false, level = 3, color = { 255, 255, 255 }, option = {
+                default = { texture = "hot_streak", position = "Left + Right (Flipped)" },
+                { stacks = 1, outer = -0.25, scale = 0.5, pulse = false, text = false, level = 2, color = { 200, 200, 200 }, option = false },
+                { stacks = 2, outer = -0.20, scale = 0.7, pulse = false, text = false, level = 3, color = { 222, 222, 222 }, option = {
+                    subText = SAO:NbStacks(1,2), -- "1-2 Stacks"
                     setupHash = SAO:HashNameFromStacks(0),
-                    testHash = { SAO:HashNameFromStacks(1), SAO:HashNameFromStacks(2), SAO:HashNameFromStacks(3) },
+                    testHash = { SAO:HashNameFromStacks(1), SAO:HashNameFromStacks(2) },
                 } },
+                { stacks = 3, outer = -0.15, scale = 0.9, pulse = true , text = true, level = 4, color = { 255, 255, 255 }, option = true },
             },
         }
     );

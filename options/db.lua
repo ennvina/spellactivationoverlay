@@ -167,9 +167,18 @@ local migrations = {
     end},
 
     {"3.0.0", function(db)
+        -- Initialize new alert's countdown options from former alert's timer option
         if type(db.alert.timer) ~= "nil" then
             db.alert.countdown = { visual = db.alert.timer, text = 0 };
             db.alert.timer = nil;
+        end
+    end},
+
+    {"3.1.3", function(db)
+        -- In Forever, copy Mage's Heating Up's [0] spell alert option to [3], unless [3] is already set
+        if SAO.IsForever() then
+            local spellID = 400625; -- Heating Up (Forever)
+            transferOption(db, "MAGE", "alert", spellID, 0, spellID, 3);
         end
     end},
 }

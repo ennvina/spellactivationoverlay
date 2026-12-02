@@ -5,17 +5,6 @@ local Module = "aurastacks"
 local canaccessvalue = canaccessvalue
 local InCombatLockdown = InCombatLockdown
 local ShouldAurasBeSecret = C_Secrets and C_Secrets.ShouldAurasBeSecret or function() return false; end;
---[[BEGIN_DEV_ONLY]]
-if C_Secrets and C_Secrets.ShouldAurasBeSecret then
-    ShouldAurasBeSecret = function()
-        local result = C_Secrets.ShouldAurasBeSecret();
-        if not InCombatLockdown() and result then
-            SAO:Warn(Module, "Auras are secret even though we are not in combat");
-        end
-        return result;
-    end;
-end
---[[END_DEV_ONLY]]
 
 local inverseStacks = SAO.Constants.InverseAuraStacks
 local anyStacks = SAO.Constants.AnyAuraStacks
