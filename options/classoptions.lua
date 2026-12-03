@@ -58,7 +58,16 @@ local function setSelectBoxValue(sb, subValues, value)
     end
 end
 
-local function createSelectBox(self, cb, classFile, optionType, auraID, id, subValues)
+local function refreshOption(auraID)
+    local bucket = SAO:GetBucketBySpellID(auraID);
+    if bucket then
+        bucket:reset();
+        bucket.trigger:manualCheckAll();
+        bucket:checkOption();
+    end
+end
+
+local function createSelectBox(self, cb, classFile, optionType, auraID, id, subValues, onChange)
     local sb = CreateFrame("Frame", "OptionSubValues_"..optionType.."_"..auraID.."_"..id, SpellActivationOverlayOptionsPanel, "UIDropDownMenuTemplate");
 
     UIDropDownMenu_Initialize(sb, function()
@@ -66,6 +75,9 @@ local function createSelectBox(self, cb, classFile, optionType, auraID, id, subV
         info.func = function(self, arg1)
             setSelectBoxValue(sb, subValues, arg1);
             SpellActivationOverlayDB.classes[classFile][optionType][auraID][id] = arg1;
+            if onChange and onChange(arg1) then
+                refreshOption(auraID);
+            end
             CloseDropDownMenus();
         end
         for _, obj in ipairs(subValues) do
@@ -94,13 +106,13 @@ local function createSelectBox(self, cb, classFile, optionType, auraID, id, subV
     return sb;
 end
 
-function SAO.AddOption(self, optionType, auraID, id, subValues, applyTextFunc, testFunc, firstAnchor, infoTooltip)
+function SAO.AddOption(self, optionType, auraID, id, subValues, applyTextFunc, testFunc, firstAnchor, infoTooltip, onChange)
     local classFile = self.CurrentClass.Intrinsics[2];
     local cb = CreateFrame("CheckButton", nil, SpellActivationOverlayOptionsPanel, "InterfaceOptionsCheckButtonTemplate");
 
     local sb = nil;
     if (type(subValues) == 'table') then
-        sb = createSelectBox(self, cb, classFile, optionType, auraID, id, subValues);
+        sb = createSelectBox(self, cb, classFile, optionType, auraID, id, subValues, onChange);
     end
 
     cb.ApplyText = applyTextFunc;
@@ -111,7 +123,7 @@ function SAO.AddOption(self, optionType, auraID, id, subValues, applyTextFunc, t
         if (SpellActivationOverlayDB[optionType].enabled) then
             cb:SetEnabled(true);
             retryApplyText = cb:ApplyText();
-            setSelectBoxEnabled(sb, true);
+            setSelectBoxEnabled(sb, cb:GetChecked());
         else
             cb:SetEnabled(false);
             retryApplyText = cb:ApplyText();
@@ -128,8 +140,11 @@ function SAO.AddOption(self, optionType, auraID, id, subValues, applyTextFunc, t
         createOptionFor(classFile, optionType, auraID, id); -- Safety call, in case the value is not defined in defaults
         local value = SpellActivationOverlayDB.classes[classFile][optionType][auraID][id];
         cb:SetChecked(not not value);
-        setSelectBoxEnabled(sb, not not value);
+        setSelectBoxEnabled(sb, not not value and SpellActivationOverlayDB[optionType].enabled);
         setSelectBoxValue(sb, subValues, value);
+        if onChange and onChange(value) then
+            refreshOption(auraID);
+        end
     end
 
     -- Init
@@ -145,14 +160,11 @@ function SAO.AddOption(self, optionType, auraID, id, subValues, applyTextFunc, t
             SpellActivationOverlayDB.classes[classFile][optionType][auraID][id] = checked;
         end
 
-        -- Re-evaluate effect triggers to refresh its visual state
-        -- @todo Find a way to only refresh spell alert when checking spell alert, or glowing button when clicking glowing button
-        local bucket = SAO:GetBucketBySpellID(auraID);
-        if bucket then -- Bucket may not exist with this auraID, especially for fake spell IDs
-            bucket:reset(); -- Reset hash to force re-display if needed
-            bucket.trigger:manualCheckAll();
-            bucket:checkOption();
+        if onChange then
+            onChange(SpellActivationOverlayDB.classes[classFile][optionType][auraID][id]);
         end
+
+        refreshOption(auraID);
     end);
 
     cb:SetSize(20, 20);
@@ -220,7 +232,7 @@ function SAO.AddOption(self, optionType, auraID, id, subValues, applyTextFunc, t
         end);
     end
 
-    return cb;
+    return cb, sb;
 end
 
 function SAO:AddOptionLink(optionType, srcAuraID, dstAuraID)
