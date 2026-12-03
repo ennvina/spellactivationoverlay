@@ -378,24 +378,110 @@ local function useArtOfWar()
     end
 end
 
+local unsealedWrathEchoes = {
+    { spellID = 1311703, color = { 242, 77, 12, 255 } }, -- Echo of Command
+    { spellID = 1311701, color = { 144, 42, 4, 255 } }, -- Echo of Fury
+    { spellID = 1311704, color = { 190, 195, 191, 255 } }, -- Echo of Righteousness
+    { spellID = 1311705, color = { 122, 95, 74, 255 } }, -- Echo of Justice
+    { spellID = 1328198, color = { 213, 155, 95, 255 } }, -- Echo of Light
+    { spellID = 1328206, color = { 36, 150, 214, 255 } }, -- Echo of Wisdom
+};
+local appliedUnsealedWrathOptions = {};
+
+local function updateUnsealedWrathOptions(spellID, value)
+    local options = SAO:GetOverlayOptions(spellID);
+    local minStacks;
+    if type(value) == 'string' then
+        minStacks = tonumber(value:match("^min_stacks:([1-3])$"));
+    end
+    if value ~= false and not minStacks then
+        SAO:Error(Module, "Invalid Unsealed Wrath stack option for "..spellID..": "..tostring(value));
+    end
+    local appliedValue = minStacks or false;
+    local changed = appliedUnsealedWrathOptions[spellID] ~= appliedValue;
+    appliedUnsealedWrathOptions[spellID] = appliedValue;
+    for stacks = 1, 3 do
+        options[stacks] = minStacks ~= nil and stacks >= minStacks;
+    end
+
+    return changed;
+end
+
 local function useUnsealedWrath()
-    SAO:CreateEffect(
-        "unsealed_wrath",
-        SAO.FOREVER,
-        1311703, -- Echo of Command
-        "aura",
-        {
-            aka = {
-                1311701, -- Echo of Fury
-                1311704, -- Echo of Righteousness
-                1311705, -- Echo of Justice
-                1328198, -- Echo of Light
-                1328206, -- Echo of Wisdom
-            },
-            talent = 1310735, -- Unsealed Wrath
-            overlay = { stacks = 3, texture = "denounce", position = "Top" },
-        }
-    );
+    if not SAO.IsProject(SAO.FOREVER) then
+        return;
+    end
+
+    for _, echo in ipairs(unsealedWrathEchoes) do
+        local options = SAO:GetOverlayOptions(echo.spellID);
+        updateUnsealedWrathOptions(echo.spellID, options[0]);
+
+        local overlays = {};
+        for stacks = 1, 3 do
+            tinsert(overlays, {
+                stacks = stacks, texture = "denounce", position = "Top",
+                color = echo.color, desaturate = true, option = false,
+            });
+        end
+        SAO:CreateEffect(
+            "unsealed_wrath_"..echo.spellID,
+            SAO.FOREVER,
+            echo.spellID,
+            "aura",
+            { talent = 1310735, overlays = overlays }
+        );
+    end
+end
+
+local function alignUnsealedWrathOptions(echoOptions, values, widestLabel)
+    if #echoOptions == 0 then
+        return;
+    end
+
+    local dropdown = echoOptions[1].dropdown;
+    local dropdownText = _G[dropdown:GetName().."Text"];
+    local measure = dropdown:CreateFontString(nil, "ARTWORK");
+    measure:SetFontObject(dropdownText:GetFontObject());
+    measure:Hide();
+    local dropdownWidth = 0;
+    for _, value in ipairs(values) do
+        measure:SetText(value.text);
+        dropdownWidth = math.max(dropdownWidth, measure:GetStringWidth());
+    end
+    dropdownWidth = ceil(dropdownWidth + 30);
+
+    for _, option in ipairs(echoOptions) do
+        option.dropdown:ClearAllPoints();
+        option.dropdown:SetPoint("TOP", option.checkbox, "TOP", 0, 4);
+        option.dropdown:SetPoint("LEFT", option.checkbox.Text, "LEFT", widestLabel - 12, 0);
+        UIDropDownMenu_SetWidth(option.dropdown, dropdownWidth);
+    end
+end
+
+local function loadUnsealedWrathOptions(self)
+    if not SAO.IsProject(SAO.FOREVER) then
+        return;
+    end
+
+    local values = {};
+    for stacks = 1, 3 do
+        local text = SAO:NbStacks(stacks);
+        tinsert(values, { value = "min_stacks:"..stacks, text = text, width = 4 });
+    end
+    local echoOptions = {};
+    local widestLabel = 0;
+    for _, echo in ipairs(unsealedWrathEchoes) do
+        local spellID = echo.spellID;
+        local checkbox, dropdown = self:AddOverlayOption(spellID, spellID, 0, nil, {
+            values = values,
+            onChange = function(value) return updateUnsealedWrathOptions(spellID, value); end,
+        }, 3);
+        if checkbox and dropdown then
+            tinsert(echoOptions, { checkbox = checkbox, dropdown = dropdown });
+            widestLabel = math.max(widestLabel, checkbox.Text:GetStringWidth());
+        end
+    end
+    alignUnsealedWrathOptions(echoOptions, values, widestLabel);
 end
 
 local function useSupplication()
@@ -477,6 +563,7 @@ local function registerClass(self)
 end
 
 local function loadOptions(self)
+    loadUnsealedWrathOptions(self);
 end
 
 SAO.Class["PALADIN"] = {

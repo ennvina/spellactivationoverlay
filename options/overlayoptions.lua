@@ -15,6 +15,7 @@ end
 -- hash is the display hash expected for this option; use a numerical value as legacy option "stacks", including 0 for "any stacks"
 -- talentSubText is a string describing the specificity of this option
 -- variants optional variant object that tells which are sub-options and how to use them
+-- variants.onChange may update dependent options and return true if the effect needs refreshing
 -- testHash if defined, forces the hash value for the test function; may be a table to test multiple hash values
 -- testAuraID optional spell ID used to test the aura in lieu of auraID
 -- @note Options must be linked asap, not during loadOptions() which would be loaded only when the options panel is opened
@@ -154,7 +155,7 @@ function SAO.AddOverlayOption(self, talentID, auraID, hash, talentSubText, varia
     end
 
     local optionIndex = hashCalculator:toOptionIndex();
-    self:AddOption("alert", auraID, optionIndex, type(variants) == 'table' and variants.values, applyTextFunc, testFunc, { frame = SpellActivationOverlayOptionsPanelSpellAlertLabel, xOffset = 4, yOffset = -4 });
+    return self:AddOption("alert", auraID, optionIndex, type(variants) == 'table' and variants.values, applyTextFunc, testFunc, { frame = SpellActivationOverlayOptionsPanelSpellAlertLabel, xOffset = 4, yOffset = -4 }, nil, type(variants) == 'table' and variants.onChange);
 end
 
 function SAO:AddOverlayLink(srcAuraID, dstAuraID)
