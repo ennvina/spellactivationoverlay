@@ -4,6 +4,8 @@ local PRIEST_SPEC_DISCIPLINE = SAO.TALENT.SPEC_1;
 local PRIEST_SPEC_HOLY = SAO.TALENT.SPEC_2;
 local PRIEST_SPEC_SHADOW = SAO.TALENT.SPEC_3;
 
+local PRIEST_STANCE_SHADOWFORM = SAO.IsRetail() and 232698 or 15473;
+
 local bindingHeal = SAO.IsSoD() and 401937 or 32546;
 local devouringPlague = 2944;
 local flashHeal = 2061;
@@ -17,7 +19,7 @@ local mindSpike = 73510;
 local powerWordShield = 17;
 local prayerOfHealing = 596;
 local prayerOfMending = 33076;
-local shadowform = SAO.IsRetail() and 232698 or 15473;
+local shadowform = PRIEST_STANCE_SHADOWFORM;
 local smite = 585;
 local swDeath = 32379;
 
@@ -240,6 +242,16 @@ local function useShadowform()
             requireTalent = true,
             combatOnly = true,
             button = { stacks = -1 }, -- -1 means 'buff missing'
+        }
+    );
+
+    SAO:CreateEffect(
+        "shadowform",
+        SAO.FOREVER,
+        shadowform,
+        "counter",
+        {
+            combatOnly = true,
         }
     );
 end
