@@ -5,6 +5,14 @@
 Updated Spell Alerts
 - Paladin's Unsealed Wrath echoes have individual colors and minimum-stack options (Forever)
 
+#### v3.1.4 (2026-12-xx)
+
+New Spell Alert
+- Priest's Blackout (Forever)
+
+New Glowing Button
+- Priest's Shadowform (Forever)
+
 #### v3.1.3 (2026-12-02)
 
 Thank you to our amazing contributors for helping out. Thanks!

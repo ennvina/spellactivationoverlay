@@ -4,7 +4,10 @@ local PRIEST_SPEC_DISCIPLINE = SAO.TALENT.SPEC_1;
 local PRIEST_SPEC_HOLY = SAO.TALENT.SPEC_2;
 local PRIEST_SPEC_SHADOW = SAO.TALENT.SPEC_3;
 
+local PRIEST_STANCE_SHADOWFORM = SAO.IsRetail() and 232698 or 15473;
+
 local bindingHeal = SAO.IsSoD() and 401937 or 32546;
+local blackout = 15269;
 local devouringPlague = 2944;
 local flashHeal = 2061;
 local flashHealNoMana = 101062;
@@ -17,7 +20,7 @@ local mindSpike = 73510;
 local powerWordShield = 17;
 local prayerOfHealing = 596;
 local prayerOfMending = 33076;
-local shadowform = SAO.IsRetail() and 232698 or 15473;
+local shadowform = PRIEST_STANCE_SHADOWFORM;
 local smite = 585;
 local swDeath = 32379;
 
@@ -242,6 +245,16 @@ local function useShadowform()
             button = { stacks = -1 }, -- -1 means 'buff missing'
         }
     );
+
+    SAO:CreateEffect(
+        "shadowform",
+        SAO.FOREVER,
+        shadowform,
+        "counter",
+        {
+            combatOnly = true,
+        }
+    );
 end
 
 local function useShadowWordDeath()
@@ -326,6 +339,19 @@ local function useDivineInsight()
     end
 end
 
+local function useBlackout()
+    SAO:CreateEffect(
+        "blackout",
+        SAO.FOREVER,
+        blackout,
+        "aura",
+        {
+            auraProps = { debuff = true },
+            overlay = { texture = "dark_transformation", position = "Top", outer = -0.2, scale = 0.9, pulse = false, level = 5 },
+        }
+    );
+end
+
 local function useDevouringPlague()
     SAO:CreateEffect(
         "devouring_plague",
@@ -383,6 +409,7 @@ local function registerClass(self)
     -- Shadow
     useShadowWordDeath();
     useShadowform();
+    useBlackout();
     useDevouringPlague();
     useMindMelt();
     useMindSpike();

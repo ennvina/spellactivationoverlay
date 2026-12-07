@@ -182,7 +182,7 @@ local migrations = {
         end
     end},
 
-    {"3.1.4", function(db, previousClasses)
+    {"3.1.5", function(db, previousClasses)
         local previousPaladinAlerts = previousClasses and previousClasses.PALADIN and previousClasses.PALADIN.alert;
         if SAO.IsForever() and previousPaladinAlerts then
             local command = previousPaladinAlerts[1311703]; -- Echo of Command represented all echoes

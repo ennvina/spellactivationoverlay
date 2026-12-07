@@ -539,6 +539,9 @@ SAO.defaults = {
                 [14743] = {  -- Martyrdom (Era - Wrath)
                     [0] = false,
                 },
+                [15269] = {  -- Blackout (Forever)
+                    [0] = true,
+                },
                 [27828] = {  -- Martyrdom (Forever)
                     [0] = false,
                 },
