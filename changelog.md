@@ -2,6 +2,9 @@
 
 #### v3.1.4 (2026-12-xx)
 
+New Spell Alert
+- Priest's Blackout (Forever)
+
 New Glowing Button
 - Priest's Shadowform (Forever)
 

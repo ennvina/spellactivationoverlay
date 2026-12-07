@@ -3,6 +3,8 @@
 ## General
 ## Classes
 ### :priest:  Priest
+New Spell Alert
+- Blackout (Forever)
 New Glowing Buttons
 - Shadowform (Forever)
 ## Bug Fixes

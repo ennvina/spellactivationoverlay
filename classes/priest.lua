@@ -7,6 +7,7 @@ local PRIEST_SPEC_SHADOW = SAO.TALENT.SPEC_3;
 local PRIEST_STANCE_SHADOWFORM = SAO.IsRetail() and 232698 or 15473;
 
 local bindingHeal = SAO.IsSoD() and 401937 or 32546;
+local blackout = 15269;
 local devouringPlague = 2944;
 local flashHeal = 2061;
 local flashHealNoMana = 101062;
@@ -338,6 +339,19 @@ local function useDivineInsight()
     end
 end
 
+local function useBlackout()
+    SAO:CreateEffect(
+        "blackout",
+        SAO.FOREVER,
+        blackout,
+        "aura",
+        {
+            auraProps = { debuff = true },
+            overlay = { texture = "dark_transformation", position = "Top", outer = -0.2, scale = 0.9, pulse = false, level = 5 },
+        }
+    );
+end
+
 local function useDevouringPlague()
     SAO:CreateEffect(
         "devouring_plague",
@@ -395,6 +409,7 @@ local function registerClass(self)
     -- Shadow
     useShadowWordDeath();
     useShadowform();
+    useBlackout();
     useDevouringPlague();
     useMindMelt();
     useMindSpike();
