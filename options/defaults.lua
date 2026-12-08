@@ -292,6 +292,7 @@ SAO.defaults = {
                 },
                 [400625] = { -- Heating Up (Forever) / Hot Streak (Season of Discovery)
                     [0] = true,
+                    [3] = true,
                 },
                 [64343] = { -- Impact (Wrath+)
                     [0] = true,
