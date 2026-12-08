@@ -47,7 +47,8 @@ addQuestion(SAO.QUESTIONS.RESET_SETTINGS, {
         return false;
     end,
 
-    ask = function(self)
+    ask = function(self, options)
+        assertsafe(type(options) == 'table' and type(options.callback) == 'function');
         if not StaticPopupDialogs[self.props.staticPopupDialog] then
             StaticPopupDialogs[self.props.staticPopupDialog] = {
                 text = CONFIRM_RESET_SETTINGS,
@@ -59,6 +60,7 @@ addQuestion(SAO.QUESTIONS.RESET_SETTINGS, {
                 preferredindex = STATICPOPUP_NUMDIALOGS,
                 OnAccept = function(self)
                     SAO:Info(Module, "Resetting settings...");
+                    options.callback();
                 end,
             };
         end
@@ -96,7 +98,7 @@ addQuestion(SAO.QUESTIONS.DISABLE_GAME_ALERT, {
         );
     end,
 
-    ask = function(self)
+    ask = function(self, options)
         if not StaticPopupDialogs[self.props.staticPopupDialog] then
             local displayGameSaoVar = self.props.displayGameSaoVar;
             local optionSequence = string.format(
@@ -162,7 +164,7 @@ function SAO:IsQuestionPossible(questionID)
 end
 
 -- Ask a question manually
-function SAO:AskQuestion(questionID, askEvenIfIrrelevantNow)
+function SAO:AskQuestion(questionID, askEvenIfIrrelevantNow, options)
     if not SAO:GetDatabaseLoadingState().loaded then
         SAO:Error(Module, "Cannot ask question with ID %s because the database is not loaded", tostring(questionID));
         return;
@@ -174,7 +176,7 @@ function SAO:AskQuestion(questionID, askEvenIfIrrelevantNow)
             SAO:Warn(Module, "Question with ID %s should not be asked", tostring(questionID));
         end
         if askEvenIfIrrelevantNow or question:isRelevantNow() then
-            question:ask();
+            question:ask(options);
         end
     else
         SAO:Error(Module, "Cannot ask a question with unknown ID %s", tostring(questionID));

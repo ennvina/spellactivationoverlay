@@ -429,7 +429,7 @@ local function defaultFunc(self)
         0, -- offset
         1, -- visual countdown
         0, -- text countdown
-        SAO.IsCata() and 1 or 0, -- sound
+        SAO.IsProject(SAO.FOREVER + SAO.CATA_AND_ONWARD) and 1 or 0, -- sound
         true, -- glow
         defaultClassOptions -- class options
     );
@@ -581,8 +581,14 @@ function SpellActivationOverlayOptionsPanelMixin:OnShow()
         self.defaultsButton:SetParent(self);
         self.defaultsButton:ClearAllPoints();
         self.defaultsButton:SetPoint("TOPRIGHT", self, "TOPRIGHT", -36, -16);
+
+        local options = {
+            callback = function()
+                SpellActivationOverlayOptionsPanel:default();
+            end
+        }
         self.defaultsButton:SetScript("OnClick", function()
-            SAO:AskQuestion(SAO.QUESTIONS.RESET_SETTINGS);
+            SAO:AskQuestion(SAO.QUESTIONS.RESET_SETTINGS, true, options);
         end);
 
         self.defaultsButton:Show();
