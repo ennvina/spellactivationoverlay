@@ -3,6 +3,7 @@ local Module = "questions"
 
 SAO.QUESTIONS = {
     DISABLE_GAME_ALERT = "disable_game_alert",
+    RESET_SETTINGS = "reset_settings",
 }
 
 --[[ List of questions, key = questionID, value = question object
@@ -28,6 +29,49 @@ local function addQuestion(questionID, questionObject)
         SAO:Error(Module, "Question with ID %s already exists", questionID);
     end
 end
+
+addQuestion(SAO.QUESTIONS.RESET_SETTINGS, {
+    props = {
+        staticPopupDialog = "SAO_RESET_SETTINGS",
+    },
+
+    isPossible = function(self)
+        return true;
+    end,
+
+    isRelevantNow = function(self)
+        return true;
+    end,
+
+    mayAskAtStart = function(self)
+        return false;
+    end,
+
+    ask = function(self)
+        if not StaticPopupDialogs[self.props.staticPopupDialog] then
+            StaticPopupDialogs[self.props.staticPopupDialog] = {
+                text = CONFIRM_RESET_SETTINGS,
+                button1 = OKAY,
+                button2 = CANCEL,
+                whileDead = true,
+                hideOnEscape = true,
+                timeout = 0,
+                preferredindex = STATICPOPUP_NUMDIALOGS,
+                OnAccept = function(self)
+                    SAO:Info(Module, "Resetting settings...");
+                end,
+            };
+        end
+
+        StaticPopup_Show(self.props.staticPopupDialog);
+    end,
+
+    cancel = function(self)
+        if StaticPopupDialogs[self.props.staticPopupDialog] then
+            StaticPopup_Hide(self.props.staticPopupDialog);
+        end
+    end,
+});
 
 addQuestion(SAO.QUESTIONS.DISABLE_GAME_ALERT, {
     props = {
