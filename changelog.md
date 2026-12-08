@@ -2,6 +2,9 @@
 
 #### v3.1.4 (2026-12-xx)
 
+Options Panel
+- The 'Defaults' button is available once again
+
 New Spell Alert
 - Priest's Blackout (Forever)
 
