@@ -266,7 +266,7 @@ SAO.defaults = {
         ["MAGE"] = {
             alert = {
                 [12536] = { -- Arcane Concentration (Forever, Era - Cataclysm)
-                    [0] = false,
+                    [0] = SAO.IsEra() and "genericarc_05" or false,
                 },
                 [79683] = { -- Arcane Missiles! (Cataclysm+)
                     [0] = true,
@@ -292,6 +292,7 @@ SAO.defaults = {
                 },
                 [400625] = { -- Heating Up (Forever) / Hot Streak (Season of Discovery)
                     [0] = true,
+                    [3] = true,
                 },
                 [64343] = { -- Impact (Wrath+)
                     [0] = true,
@@ -303,7 +304,7 @@ SAO.defaults = {
                     [0] = true, -- any stacks
                 },
                 [44544] = { -- Fingers of Frost (Cataclysm+)
-                    [0] = nil,  -- any stacks, set to nil to simplify DB migration
+                    [0] = true, -- any stacks
                 },
                 [400670]= { -- Fingers of Frost (Forever, Season of Discovery)
                     [0] = true, -- any stacks
@@ -318,7 +319,7 @@ SAO.defaults = {
                     [0] = false,
                 },
                 [5276] = { -- Representative of spells triggering Frozen effect
-                    [0] = false,
+                    [0] = SAO.IsProject(SAO.FOREVER) and true or false,
                 },
                 [1226406] = { -- Arcane Tunneling (Season of Discovery)
                     [0] = true,
@@ -355,7 +356,7 @@ SAO.defaults = {
                 },
                 [48108] = { -- Hot Streak (Wrath+)
                     [11366] = true, -- Pyroblast
-                    [92315] = nil,  -- Pyroblast! (Cataclysm), set to nil to simplify DB migration
+                    [92315] = true, -- Pyroblast! (Cataclysm)
                 },
                 [400625] = { -- Hot Streak (Season of Discovery)
                     [11366] = true, -- Pyroblast
@@ -380,8 +381,8 @@ SAO.defaults = {
                     [44572] = true, -- Deep Freeze (Wrath+)
                 },
                 [44544] = { -- Fingers of Frost (Cataclysm)
-                    [30455] = nil,  -- Ice Lance (TBC+), set to nil to simplify DB migration
-                    [44572] = nil,  -- Deep Freeze (Wrath+), set to nil to simplify DB migration
+                    [30455] = true,  -- Ice Lance (TBC+)
+                    [44572] = true,  -- Deep Freeze (Wrath+)
                 },
                 [400670]= { -- Fingers of Frost (Season of Discovery)
                     [400640]= true, -- Ice Lance (Season of Discovery)
@@ -552,18 +553,18 @@ SAO.defaults = {
                     [0] = true,
                 },
                 [114255] = { -- Surge of Light (Mists of Pandaria)
-                    [0] = nil, -- set to nil to simplify DB migration
+                    [0] = true,
                 },
                 [87160] = {  -- Surge of Darkness (Mists of Pandaria)
                     [0] = true,
                 },
                 [63734] = { -- Serendipity (Wrath)
-                    [3] = true,  -- 3 stacks
+                    [3] = true,  -- 3 stacks = max stacks
                     [0] = false, -- any stacks but 3
                 },
                 [63735] = { -- Serendipity (Cataclysm+)
-                    [1] = nil, -- set to nil to simplify DB migration, from Serendipity at 0 stacks
-                    [2] = nil, -- set to nil to simplify DB migration, from Serendipity at 3 stacks
+                    [2] = true,  -- 2 stacks = max stacks
+                    [1] = false, -- 1 stack = any stacks but 2
                 },
                 [37706] = { -- Healing Trance / Eye of Gruul (TBC)
                     [0] = false,
@@ -572,14 +573,14 @@ SAO.defaults = {
                     [0] = false,
                 },
                 [413247]= { -- Serendipity (Season of Discovery)
-                    [3] = true,  -- 3 stacks
+                    [3] = true,  -- 3 stacks = max stacks
                     [0] = false, -- any stacks but 3
                 },
                 [431666] = {  -- Surge of Light (Season of Discovery)
                     [0] = true,
                 },
                 [431655] = {  -- Mind Spike (Season of Discovery)
-                    [3] = true,  -- 3 stacks
+                    [3] = true,  -- 3 stacks = max stacks 
                     [0] = false, -- any stacks but 3
                 },
                 [123266] = { -- Divine Insight, Discipline (Mists of Pandaria)
@@ -624,10 +625,10 @@ SAO.defaults = {
                     [2060]  = true, -- Greater Heal
                 },
                 [88688] = { -- Surge of Light (Cataclysm+)
-                    [101062] = nil, -- Flash Heal (no mana), set to nil to simplify DB migration
+                    [101062] = true, -- Flash Heal (no mana)
                 },
                 [114255] = { -- Surge of Light (Mists of Pandaria)
-                    [2061] = nil, -- Flash Heal, set to nil to simplify DB migration
+                    [2061] = true, -- Flash Heal
                 },
                 [87160] = { -- Mind Melt (Cataclysm), Surge of Darkness (Mists of Pandaria)
                     [8092]  = true, -- Mind Blast (Cataclysm)
@@ -638,8 +639,8 @@ SAO.defaults = {
                     [596]  = true, -- Prayer of Healing
                 },
                 [63735] = { -- Serendipity (talent 2/2 in Cataclysm, spec in Mists of Pandaria)
-                    [2060] = nil, -- Greater Heal, set to nil to simplify DB migration
-                    [596]  = nil, -- Prayer of Healing, set to nil to simplify DB migration
+                    [2060] = true, -- Greater Heal
+                    [596]  = true, -- Prayer of Healing
                 },
                 [413247]= { -- Serendipity (Season of Discovery)
                     [2050] = true, -- Lesser Heal
@@ -699,7 +700,7 @@ SAO.defaults = {
         ["SHAMAN"] = {
             alert = {
                 [16246] = { -- Elemental Focus
-                    [0] = true,
+                    [0] = SAO.IsProject(SAO.ERA + SAO.TBC + SAO.WRATH) and "echo_of_the_elements" or true,
                 },
                 [27775] = { -- Representative spell ID of Stormstrike debuff (Forever)
                     [0] = true,
@@ -793,7 +794,7 @@ SAO.defaults = {
                     [1064] = false,  -- Chain Heal
                 },
                 [51505] = { -- Lava Burst, for Lava Surge (Cataclysm)
-                    [51505] = true,
+                    [51505] = not SAO.IsProject(SAO.MOP_AND_ONWARD),
                 },
                 [53390] = { -- Tidal Waves (Wrath+)
                     [8004] = false, -- Lesser Healing Wave / Healing Surge (Cataclysm)
@@ -1050,13 +1051,3 @@ SAO.defaults = {
         },
     },
 }
-
-if SAO.IsEra() then
-    -- Options that have different default values for Classic Era
-    SAO.defaults.classes["MAGE"]["alert"][12536][0] = "genericarc_05"; -- Clearcasting
-end
-
-if SAO.IsProject(SAO.ERA + SAO.TBC + SAO.WRATH) then
-    -- Options that have different default values for Classic Era, The Burning Crusade, and Wrath of the Lich King
-    SAO.defaults.classes["SHAMAN"]["alert"][16246][0] = "echo_of_the_elements"; -- Elemental Focus
-end
