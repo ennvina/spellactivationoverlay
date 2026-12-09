@@ -59,8 +59,9 @@ addQuestion(SAO.QUESTIONS.RESET_SETTINGS, {
                 timeout = 0,
                 preferredindex = STATICPOPUP_NUMDIALOGS,
                 OnAccept = function(self)
-                    SAO:Info(Module, "Resetting settings...");
+                    SAO:Info(Module, SAO:resetSettingsBegin());
                     options.callback();
+                    SAO:Info(Module, SAO:resetSettingsEnd());
                 end,
             };
         end
