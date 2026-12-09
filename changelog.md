@@ -1,6 +1,6 @@
 ## SpellActivationOverlay Changelog
 
-#### v3.1.4 (2026-12-xx)
+#### v3.1.4 (2026-12-09)
 
 Options Panel
 - The 'Defaults' button is available once again
