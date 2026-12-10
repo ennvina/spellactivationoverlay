@@ -8,6 +8,8 @@ New Spell Alert
 New Glowing Buttons
 - Ambush, during Ghostly Strike (Forever)
 - Garrote, during Ghostly Strike (Forever)
+Removed Spell Alert
+- Cutthroat (Forever)
 ## Bug Fixes
 ## Known Limitations
 ## Miscellaneous

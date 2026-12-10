@@ -206,7 +206,7 @@ local function useCutthroat()
 
     SAO:CreateEffect(
         "cutthroat",
-        SAO.FOREVER + SAO.SOD,
+        SAO.SOD,
         cutthroatBuff,
         "aura",
         {

@@ -9,6 +9,9 @@ New Glowing Buttons
 - Rogue's Ambush, during Ghostly Strike (Forever)
 - Rogue's Garrote, during Ghostly Strike (Forever)
 
+Removed Spell Alert
+- Rogue's Cutthroat (Forever)
+
 #### v3.1.4 (2026-12-09)
 
 Options Panel
