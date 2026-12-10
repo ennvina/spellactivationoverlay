@@ -2,6 +2,9 @@
 
 #### v3.1.5 (2026-12-xx)
 
+Thank you to our amazing contributors for helping out. Thanks!
+- Rikkii, syred7, noxxyk, and omoparty for suggesting Ghostly Strike
+
 New Spell Alert
 - Rogue's Ghostly Strike (Forever)
 
