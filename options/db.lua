@@ -49,7 +49,7 @@ end
 
 -- Promote an option from bool to string
 local function promoteOptionFromBoolToString(db, classFile, optionType, auraID, nodeID)
-    if db.classes[classFile][optionType][auraID][nodeID] == true and SAO.defaults.classes[classFile][optionType][auraID][nodeID] then
+    if db.classes[classFile][optionType][auraID][nodeID] == true and type(SAO.defaults.classes[classFile][optionType][auraID][nodeID]) == 'string' then
         db.classes[classFile][optionType][auraID][nodeID] = SAO.defaults.classes[classFile][optionType][auraID][nodeID];
     end
 end

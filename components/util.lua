@@ -49,7 +49,11 @@ function SAO:Warn(prefix, msg, ...)
 end
 
 function SAO:Info(prefix, msg, ...)
-    print(WrapTextInColor(ShortAddonName.." -"..prefix.."- "..msg, LIGHTBLUE_FONT_COLOR), ...);
+    if true then --[[BEGIN_DEV_ONLY]]
+        print(WrapTextInColor(ShortAddonName.." -"..prefix.."- "..msg, LIGHTBLUE_FONT_COLOR), ...);
+        return;
+    end --[[END_DEV_ONLY]]
+    print(WrapTextInColor(ShortAddonName..": "..msg, LIGHTBLUE_FONT_COLOR), ...);
 end
 
 function SAO:HasDebug()

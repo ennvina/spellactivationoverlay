@@ -515,3 +515,37 @@ function SAO:openOptionsAfterLeavingCombat()
     };
     return tr(openOptionsAfterLeavingCombatTranslations);
 end
+
+-- Translate "Resetting settings..."
+function SAO:resetSettingsBegin()
+    local resetSettingsBeginTranslations = {
+        ["en"] = "Resetting settings...",
+        ["de"] = "Einstellungen werden zurückgesetzt...",
+        ["fr"] = "Réinitialisation des paramètres...",
+        ["es"] = "Restableciendo configuraciones...",
+        ["ru"] = "Сброс настроек...",
+        ["it"] = "Ripristino delle impostazioni...",
+        ["pt"] = "Redefinindo configurações...",
+        ["ko"] = "설정 초기화 중...",
+        ["zh"] = "正在重置设置...",
+        ["zhTW"] = "正在重置設置...",
+    };
+    return tr(resetSettingsBeginTranslations);
+end
+
+-- Translate "Settings have been reset."
+function SAO:resetSettingsEnd()
+    local resetSettingsEndTranslations = {
+        ["en"] = "Settings have been reset.",
+        ["de"] = "Einstellungen wurden zurückgesetzt.",
+        ["fr"] = "Les paramètres ont été réinitialisés.",
+        ["es"] = "Se han restablecido las configuraciones.",
+        ["ru"] = "Настройки были сброшены.",
+        ["it"] = "Le impostazioni sono state ripristinate.",
+        ["pt"] = "As configurações foram redefinidas.",
+        ["ko"] = "설정이 초기화되었습니다.",
+        ["zh"] = "设置已重置。",
+        ["zhTW"] = "設置已重置。",
+    };
+    return tr(resetSettingsEndTranslations);
+end
