@@ -416,6 +416,14 @@ SAO.VariableHelpers.custom = {
         }
     end,
 
+    createMapOfSpellIDs = function(spellIDs)
+        local map = {};
+        for _, spellID in ipairs(spellIDs) do
+            map[spellID] = true;
+        end
+        return map;
+    end;
+
     createPropForGeneratorSpender = function(generatorSpellIDs, spenderSpellIDs, maxDuration)
         return {
             isActivated = function(bucket, state)

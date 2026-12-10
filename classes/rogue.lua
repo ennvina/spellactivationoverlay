@@ -178,7 +178,7 @@ local function useRemorselessAttacks()
         "aura",
         {
             talent = remorselessTalent,
-            overlay = { texture = "raging_blow", position = "Left + Right (Flipped)", scale = 1.2, alpha = 222, level = 1 },
+            overlay = { texture = "raging_blow", position = "Left + Right (Flipped)", outer = 0.1, scale = 1.1, alpha = 222, level = 1 },
         }
     );
 end
@@ -259,6 +259,70 @@ local function useShank()
     );
 end
 
+local function useGhostlyStrike()
+    local ghostlyStrike = 14278;
+    local ghostlyStrikeBuff = 1329326;
+
+    SAO:CreateEffect(
+        "ghostly_strike_alert",
+        SAO.FOREVER,
+        ghostlyStrikeBuff,
+        "aura",
+        {
+            overlay = { texture = "sudden_death", position = "Left + Right (Flipped)", outer = -0.1, scale = 0.9 }
+        }
+    );
+
+    local garrote = 703; -- Garrote (Rank 1)
+    local ambush = 8676; -- Ambush (Rank 1)
+
+    local generatorSpellIDs = SAO.VariableHelpers.custom.createMapOfSpellIDs({ ghostlyStrike });
+    local spenderSpellIDs = SAO.VariableHelpers.custom.createMapOfSpellIDs({
+        -- Garrote
+        703, -- Garrote (Rank 1)
+        8631, -- Garrote (Rank 2)
+        8632, -- Garrote (Rank 3)
+        8633, -- Garrote (Rank 4)
+        11289, -- Garrote (Rank 5)
+        11290, -- Garrote (Rank 6)
+        462724, -- Garrote (??)
+        462726, -- Garrote (??)
+        462727, -- Garrote (??)
+        462728, -- Garrote (??)
+        462729, -- Garrote (??)
+        462730, -- Garrote (??)
+        -- Ambush
+        8676, -- Ambush (Rank 1)
+        8724, -- Ambush (Rank 2)
+        8725, -- Ambush (Rank 3)
+        11267, -- Ambush (Rank 4)
+        11268, -- Ambush (Rank 5)
+        11269, -- Ambush (Rank 6)
+        24337, -- Ambush (??)
+        462718, -- Ambush (??)
+        462719, -- Ambush (??)
+        462720, -- Ambush (??)
+        462721, -- Ambush (??)
+        462722, -- Ambush (??)
+        462723, -- Ambush (??)
+    });
+
+    local maxDuration = 7;
+
+    local custom = SAO.VariableHelpers.custom.createPropForGeneratorSpender(generatorSpellIDs, spenderSpellIDs, maxDuration);
+
+    SAO:CreateEffect(
+        "ghostly_strike_glow",
+        SAO.FOREVER,
+        ghostlyStrike,
+        "custom",
+        {
+            custom = custom,
+            buttons = { garrote, ambush },
+        }
+    );
+end
+
 local function registerClass(self)
     useMurderousIntent();
     useRemorselessAttacks();
@@ -267,6 +331,7 @@ local function registerClass(self)
     useBlindside();
     useDispatch();
     useShank();
+    useGhostlyStrike();
 end
 
 SAO.Class["ROGUE"] = {

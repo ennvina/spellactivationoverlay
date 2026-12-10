@@ -1,5 +1,14 @@
 ## SpellActivationOverlay Changelog
 
+#### v3.1.5 (2026-12-xx)
+
+New Spell Alert
+- Rogue's Ghostly Strike (Forever)
+
+New Glowing Buttons
+- Rogue's Ambush, during Ghostly Strike (Forever)
+- Rogue's Garrote, during Ghostly Strike (Forever)
+
 #### v3.1.4 (2026-12-09)
 
 Options Panel

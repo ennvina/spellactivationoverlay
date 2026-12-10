@@ -678,8 +678,15 @@ SAO.defaults = {
                 [121153] = { -- Blindside (Mists of Pandaria)
                     [0] = true,
                 },
+                [1329326] = { -- Ghostly Strike - damage buff (Forever)
+                    [0] = true,
+                },
             },
             glow = {
+                [14278] = { -- Ghostly Strike - ability (Forever)
+                    [703] = true, -- Garrote
+                    [8676] = true, -- Ambush
+                },
                 [14158] = { -- Murderous Intent (not an actual buff) (Cataclysm)
                     [53] = true, -- Backstab
                 },
