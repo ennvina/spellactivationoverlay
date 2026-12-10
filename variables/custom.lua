@@ -415,4 +415,55 @@ SAO.VariableHelpers.custom = {
             },
         }
     end,
+
+    createPropForGeneratorSpender = function(generatorSpellIDs, spenderSpellIDs, maxDuration)
+        return {
+            isActivated = function(bucket, state)
+                return state.generated == true;
+            end,
+            events = {
+                [{"UNIT_SPELLCAST_SUCCEEDED", "player"}] = function(bucket, state, unitTarget, castGUID, spellID, castBarID)
+                    if issecretvalue and (issecretvalue(unitTarget) or issecretvalue(spellID)) then
+                        return;
+                    end
+                    assertsafe(unitTarget == "player");
+
+                    if generatorSpellIDs[spellID] then
+                        SAO:Debug(Module, "Generator spell cast, generated state activated");
+                        if state.generatorSpenderTimer then
+                            state.generatorSpenderTimer:Cancel();
+                        end
+
+                        state.generated = true;
+                        bucket:setCustom(true);
+
+                        state.generatorSpenderTimer = C_Timer.NewTimer(maxDuration, function()
+                            SAO:Debug(Module, "Generator spell duration expired");
+                            state.generatorSpenderTimer = nil;
+                            state.generated = false;
+                            bucket:setCustom(false);
+                        end);
+                    elseif spenderSpellIDs[spellID] then
+                        SAO:Debug(Module, "Spender spell cast, generated state reset");
+                        if state.generatorSpenderTimer then
+                            state.generatorSpenderTimer:Cancel();
+                            state.generatorSpenderTimer = nil;
+                        end
+
+                        state.generated = false;
+                        bucket:setCustom(false);
+                    end
+                end,
+                ["PLAYER_DEAD"] = function(bucket, state)
+                    SAO:Debug(Module, "Generated state reset due to player death");
+                    if state.generatorSpenderTimer then
+                        state.generatorSpenderTimer:Cancel();
+                        state.generatorSpenderTimer = nil;
+                    end
+                    state.generated = false;
+                    bucket:setCustom(false);
+                end,
+            },
+        }
+    end,
 }
