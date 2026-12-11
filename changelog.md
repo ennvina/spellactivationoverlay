@@ -1,10 +1,5 @@
 ## SpellActivationOverlay Changelog
 
-#### Unreleased
-
-Updated Spell Alerts
-- Paladin's Unsealed Wrath echoes have individual colors and minimum-stack options (Forever)
-
 #### v3.1.4 (2026-12-09)
 
 Options Panel
