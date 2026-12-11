@@ -176,6 +176,31 @@ SAO.Variable:register({
     },
 });
 
+local function cancelMaxDurationTimer(state)
+    if state.customMaxDurationTimer then
+        state.customMaxDurationTimer:Cancel();
+        state.customMaxDurationTimer = nil;
+    end
+end
+
+local function startMaxDurationTimer(bucket, state, maxDuration, onExpired)
+    assertsafe(state.customMaxDurationTimer == nil); -- If done right, the timer should not already exist when starting a new one
+    cancelMaxDurationTimer(state); -- Unnecessary if we did well, but it ensures no overlapping timers
+
+    local timer;
+    timer = C_Timer.NewTimer(maxDuration, function()
+        if state.customMaxDurationTimer ~= timer then
+            assertsafe(false); -- This should not happen, it indicates overlapping timers
+            return;
+        end
+
+        state.customMaxDurationTimer = nil;
+        onExpired(bucket, state);
+    end);
+
+    state.customMaxDurationTimer = timer;
+end
+
 SAO.VariableHelpers.custom = {
     createPropForTargetableEnemy = function()
         return {
@@ -284,15 +309,13 @@ SAO.VariableHelpers.custom = {
 
                     if action == "PARRY" then
                         SAO:Debug(Module, "Parry-counter triggered by parry");
-                        if state.parryTimer then
-                            state.parryTimer:Cancel();
-                        end
+                        cancelMaxDurationTimer(state);
 
                         state.parried = true;
                         bucket:setCustom(true);
 
                         -- Effect will end after x seconds no matter what, unless refreshed by another parry
-                        state.parryTimer = C_Timer.NewTimer(maxDuration, function()
+                        startMaxDurationTimer(bucket, state, maxDuration, function(bucket, state)
                             state.parried = false;
                             bucket:setCustom(false);
                         end);
@@ -306,18 +329,14 @@ SAO.VariableHelpers.custom = {
 
                     if counterSpellIDs[spellID] then
                         SAO:Debug(Module, "Parry-counter reset due to spell cast");
-                        if state.parryTimer then
-                            state.parryTimer:Cancel();
-                        end
+                        cancelMaxDurationTimer(state);
                         state.parried = false;
                         bucket:setCustom(false);
                     end
                 end,
                 ["PLAYER_DEAD"] = function(bucket, state)
                     SAO:Debug(Module, "Parry-counter reset due to player death");
-                    if state.parryTimer then
-                        state.parryTimer:Cancel();
-                    end
+                    cancelMaxDurationTimer(state);
                     state.parried = false;
                     bucket:setCustom(false);
                 end,
@@ -362,16 +381,14 @@ SAO.VariableHelpers.custom = {
 
                     if hasWonComboPoints then
                         SAO:Debug(Module, "Combo points increased, meaning Overpower is available");
-                        if state.overpowerTimer then
-                            state.overpowerTimer:Cancel();
-                        end
+                        cancelMaxDurationTimer(state);
 
                         -- Increased combo points, which indicates Overpower became available or was refreshed
                         state.overpowered = true;
                         bucket:setCustom(true);
 
                         -- Effect will end after x seconds no matter what, unless refreshed by another combo point
-                        state.overpowerTimer = C_Timer.NewTimer(maxDuration, function()
+                        startMaxDurationTimer(bucket, state, maxDuration, function(bucket, state)
                             state.overpowered = false;
                             bucket:setCustom(false);
                         end);
@@ -381,9 +398,7 @@ SAO.VariableHelpers.custom = {
 
                     if hasResetComboPoints then
                         SAO:Debug(Module, "Combo points dropped to 0, Overpower no longer available");
-                        if state.overpowerTimer then
-                            state.overpowerTimer:Cancel();
-                        end
+                        cancelMaxDurationTimer(state);
                         state.overpowered = false;
                         bucket:setCustom(false);
                     end
@@ -405,9 +420,7 @@ SAO.VariableHelpers.custom = {
                 -- end,
                 ["PLAYER_DEAD"] = function(bucket, state)
                     SAO:Debug(Module, "Overpower reset due to player death");
-                    if state.overpowerTimer then
-                        state.overpowerTimer:Cancel();
-                    end
+                    cancelMaxDurationTimer(state);
                     state.nbComboPoints = 0;
                     state.overpowered = false;
                     bucket:setCustom(false);
@@ -438,25 +451,19 @@ SAO.VariableHelpers.custom = {
 
                     if generatorSpellIDs[spellID] then
                         SAO:Debug(Module, "Generator spell cast, generated state activated");
-                        if state.generatorSpenderTimer then
-                            state.generatorSpenderTimer:Cancel();
-                        end
+                        cancelMaxDurationTimer(state);
 
                         state.generated = true;
                         bucket:setCustom(true);
 
-                        state.generatorSpenderTimer = C_Timer.NewTimer(maxDuration, function()
+                        startMaxDurationTimer(bucket, state, maxDuration, function(bucket, state)
                             SAO:Debug(Module, "Generator spell duration expired");
-                            state.generatorSpenderTimer = nil;
                             state.generated = false;
                             bucket:setCustom(false);
                         end);
                     elseif spenderSpellIDs[spellID] then
                         SAO:Debug(Module, "Spender spell cast, generated state reset");
-                        if state.generatorSpenderTimer then
-                            state.generatorSpenderTimer:Cancel();
-                            state.generatorSpenderTimer = nil;
-                        end
+                        cancelMaxDurationTimer(state);
 
                         state.generated = false;
                         bucket:setCustom(false);
@@ -464,10 +471,7 @@ SAO.VariableHelpers.custom = {
                 end,
                 ["PLAYER_DEAD"] = function(bucket, state)
                     SAO:Debug(Module, "Generated state reset due to player death");
-                    if state.generatorSpenderTimer then
-                        state.generatorSpenderTimer:Cancel();
-                        state.generatorSpenderTimer = nil;
-                    end
+                    cancelMaxDurationTimer(state);
                     state.generated = false;
                     bucket:setCustom(false);
                 end,
