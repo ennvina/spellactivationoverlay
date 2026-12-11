@@ -4,6 +4,7 @@
 
 Thank you to our amazing contributors for helping out. Thanks!
 - Rikkii, syred7, noxxyk, and omoparty for suggesting Ghostly Strike
+- NøxyS for feedback and tests on Ghostly Strike
 
 New Spell Alert
 - Rogue's Ghostly Strike (Forever)
