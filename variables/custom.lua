@@ -227,19 +227,19 @@ SAO.VariableHelpers.custom = {
             end,
             events = {
                 ["PLAYER_TARGET_CHANGED"] = function(bucket, state)
-                    SAO:Trace(Module, "Target changed, updating tragetable enemy custom variable");
+                    SAO:Trace(Module, "Target changed"..", ".."updating tragetable enemy custom variable");
                     local isActivated = bucket.custom.isActivated(bucket, state);
                     bucket:setCustom(isActivated);
                 end,
                 [{"UNIT_HEALTH", "target"}] = function(bucket, state, unitID)
                     if canaccessvalue(UnitIsDead("target")) and UnitIsDead("target") then
-                        SAO:Trace(Module, "Target died, resetting targetable enemy custom variable");
+                        SAO:Trace(Module, "Target died"..", ".."resetting targetable enemy custom variable");
                         state.isAlive = false;
                         bucket:setCustom(false);
                     end
                 end,
                 [{"UNIT_FACTION", "target"}] = function(bucket, state, unitID)
-                    SAO:Trace(Module, "Target faction changed, updating targetable enemy custom variable");
+                    SAO:Trace(Module, "Target faction changed"..", ".."updating targetable enemy custom variable");
                     state.canAttack = UnitCanAttack("player", "target");
                     if not canaccessvalue(state.canAttack) then
                         state.canAttack = true; -- In doubt, assume we can attack the target
@@ -274,7 +274,7 @@ SAO.VariableHelpers.custom = {
             end,
             events = {
                 ["PLAYER_TARGET_CHANGED"] = function(bucket, state)
-                    SAO:Trace(Module, "Target changed, updating Exorcism custom variable");
+                    SAO:Trace(Module, "Target changed"..", ".."updating Exorcism custom variable");
                     local isActivated = bucket.custom.isActivated(bucket, state);
                     bucket:setCustom(isActivated);
                 end,
@@ -286,7 +286,7 @@ SAO.VariableHelpers.custom = {
                     end
                 end,
                 [{"UNIT_FACTION", "target"}] = function(bucket, state, unitID)
-                    SAO:Trace(Module, "Target faction changed, updating Exorcism custom variable");
+                    SAO:Trace(Module, "Target faction changed"..", ".."updating Exorcism custom variable");
                     state.canAttack = UnitCanAttack("player", "target");
                     if not canaccessvalue(state.canAttack) then
                         state.canAttack = true; -- In doubt, assume we can attack the target
@@ -390,7 +390,7 @@ SAO.VariableHelpers.custom = {
                     state.nbComboPoints = nbComboPoints;
 
                     if hasWonComboPoints then
-                        SAO:Debug(Module, "Combo points increased, meaning Overpower is available");
+                        SAO:Debug(Module, "Combo points increased"..", ".."meaning Overpower is available");
                         cancelMaxDurationTimer(state);
 
                         -- Increased combo points, which indicates Overpower became available or was refreshed
@@ -407,7 +407,7 @@ SAO.VariableHelpers.custom = {
                     end
 
                     if hasResetComboPoints then
-                        SAO:Debug(Module, "Combo points dropped to 0, Overpower no longer available");
+                        SAO:Debug(Module, "Combo points dropped to 0"..", ".."Overpower no longer available");
                         cancelMaxDurationTimer(state);
                         state.overpowered = false;
                         bucket:setCustom(false);
@@ -439,9 +439,24 @@ SAO.VariableHelpers.custom = {
         }
     end,
 
-    createPropForGeneratorSpender = function(generatorSpellIDs, spenderSpellIDs, maxDuration)
+    createPropForGeneratorSpender = function(generatorSpellIDs, spenderSpellIDs, maxDuration, mandatorySpenderSpellIDs)
         local generatorMapOfSpellIDs = createMapOfSpellIDs(generatorSpellIDs);
         local spenderMapOfSpellIDs = createMapOfSpellIDs(spenderSpellIDs);
+
+        if not mandatorySpenderSpellIDs then
+            mandatorySpenderSpellIDs = {spenderSpellIDs[1]}; -- By default, assume the first spender spell is a mandatory spell ID
+        end
+        local isMandatorySpellUsable = function()
+            for _, spellID in ipairs(mandatorySpenderSpellIDs) do
+                assertsafe(C_Spell and C_Spell.IsSpellUsable);
+                local isActionUsable, notEnoughPower = C_Spell.IsSpellUsable(spellID);
+                if isActionUsable or notEnoughPower then
+                    return true, spellID;
+                end
+            end
+            return false, nil;
+        end;
+
         return {
             isActivated = function(bucket, state)
                 return state.generated == true;
@@ -454,19 +469,23 @@ SAO.VariableHelpers.custom = {
                     assertsafe(unitTarget == "player");
 
                     if generatorMapOfSpellIDs[spellID] then
-                        SAO:Debug(Module, "Generator spell cast, generated state activated");
-                        cancelMaxDurationTimer(state);
+                        local mandatoryUsable, mandatorySpellID = isMandatorySpellUsable();
+                        SAO:Debug(Module, "Mandatory spell usable", mandatoryUsable, mandatorySpellID);
+                        if mandatoryUsable then
+                            SAO:Debug(Module, "Generator spell has been cast and a mandatory spell is usable: generated state activated");
+                            cancelMaxDurationTimer(state);
 
-                        state.generated = true;
-                        bucket:setCustom(true);
+                            state.generated = true;
+                            bucket:setCustom(true);
 
-                        startMaxDurationTimer(bucket, state, maxDuration, function(bucket, state)
-                            SAO:Debug(Module, "Generator spell duration expired");
-                            state.generated = false;
-                            bucket:setCustom(false);
-                        end);
+                            startMaxDurationTimer(bucket, state, maxDuration, function(bucket, state)
+                                SAO:Debug(Module, "Generator spell duration expired");
+                                state.generated = false;
+                                bucket:setCustom(false);
+                            end);
+                        end
                     elseif spenderMapOfSpellIDs[spellID] then
-                        SAO:Debug(Module, "Spender spell cast, generated state reset");
+                        SAO:Debug(Module, "Spender spell has been cast: generated state reset");
                         cancelMaxDurationTimer(state);
 
                         state.generated = false;

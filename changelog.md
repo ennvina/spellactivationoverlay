@@ -1,5 +1,14 @@
 ## SpellActivationOverlay Changelog
 
+#### v3.1.6 (2026-12-11)
+
+Thank you to our amazing contributors for helping out. Thanks!
+- NøxyS for the amazing on Ghostly Strike. Legend!
+
+Bug Fixes
+- Rogue's Ambush no longer glows when Ghostly Strike misses (Forever)
+- Rogue's Garrote no longer glows when Ghostly Strike misses (Forever)
+
 #### v3.1.5 (2026-12-11)
 
 Thank you to our amazing contributors for helping out. Thanks!

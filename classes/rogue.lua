@@ -309,7 +309,9 @@ local function useGhostlyStrike()
 
     local maxDuration = 7;
 
-    local custom = SAO.VariableHelpers.custom.createPropForGeneratorSpender(generatorSpellIDs, spenderSpellIDs, maxDuration);
+    local mandatorySpenderSpellIDs = { garrote, ambush }; -- Rank 1 of each spell
+
+    local custom = SAO.VariableHelpers.custom.createPropForGeneratorSpender(generatorSpellIDs, spenderSpellIDs, maxDuration, mandatorySpenderSpellIDs);
 
     SAO:CreateEffect(
         "ghostly_strike_glow",
