@@ -276,8 +276,8 @@ local function useGhostlyStrike()
     local garrote = 703; -- Garrote (Rank 1)
     local ambush = 8676; -- Ambush (Rank 1)
 
-    local generatorSpellIDs = SAO.VariableHelpers.custom.createMapOfSpellIDs({ ghostlyStrike });
-    local spenderSpellIDs = SAO.VariableHelpers.custom.createMapOfSpellIDs({
+    local generatorSpellIDs = { ghostlyStrike };
+    local spenderSpellIDs = {
         -- Garrote
         703, -- Garrote (Rank 1)
         8631, -- Garrote (Rank 2)
@@ -305,7 +305,7 @@ local function useGhostlyStrike()
         462721, -- Ambush (??)
         462722, -- Ambush (??)
         462723, -- Ambush (??)
-    });
+    };
 
     local maxDuration = 7;
 

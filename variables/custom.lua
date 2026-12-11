@@ -201,6 +201,14 @@ local function startMaxDurationTimer(bucket, state, maxDuration, onExpired)
     state.customMaxDurationTimer = timer;
 end
 
+local function createMapOfSpellIDs(spellIDs)
+    local map = {};
+    for _, spellID in ipairs(spellIDs) do
+        map[spellID] = true;
+    end
+    return map;
+end
+
 SAO.VariableHelpers.custom = {
     createPropForTargetableEnemy = function()
         return {
@@ -290,6 +298,7 @@ SAO.VariableHelpers.custom = {
     end,
 
     createPropForPlayerParry = function(counterSpellIDs, maxDuration)
+        local counterMapOfSpellIDs = createMapOfSpellIDs(counterSpellIDs);
         return {
             isActivated = function(bucket, state)
                 return state.parried == true; -- Return false if nil
@@ -327,7 +336,7 @@ SAO.VariableHelpers.custom = {
                     end
                     assertsafe(unitTarget == "player");
 
-                    if counterSpellIDs[spellID] then
+                    if counterMapOfSpellIDs[spellID] then
                         SAO:Debug(Module, "Parry-counter reset due to spell cast");
                         cancelMaxDurationTimer(state);
                         state.parried = false;
@@ -345,6 +354,7 @@ SAO.VariableHelpers.custom = {
     end,
 
     createPropForOverpower = function(overpowerSpellIDs, maxDuration)
+        local overpowerMapOfSpellIDs = createMapOfSpellIDs(overpowerSpellIDs);
         return {
             isActivated = function(bucket, state)
                 return state.overpowered == true;
@@ -409,7 +419,7 @@ SAO.VariableHelpers.custom = {
                 --     end
                 --     assertsafe(unitTarget == "player");
 
-                --     if overpowerSpellIDs[spellID] then
+                --     if overpowerMapOfSpellIDs[spellID] then
                 --         SAO:Debug(Module, "Overpower reset due to spell cast");
                 --         if state.nbComboPoints > 0 then
                 --             state.nbComboPoints = state.nbComboPoints - 1; -- Virtually decrease combo points due to spell cast
@@ -429,15 +439,9 @@ SAO.VariableHelpers.custom = {
         }
     end,
 
-    createMapOfSpellIDs = function(spellIDs)
-        local map = {};
-        for _, spellID in ipairs(spellIDs) do
-            map[spellID] = true;
-        end
-        return map;
-    end;
-
     createPropForGeneratorSpender = function(generatorSpellIDs, spenderSpellIDs, maxDuration)
+        local generatorMapOfSpellIDs = createMapOfSpellIDs(generatorSpellIDs);
+        local spenderMapOfSpellIDs = createMapOfSpellIDs(spenderSpellIDs);
         return {
             isActivated = function(bucket, state)
                 return state.generated == true;
@@ -449,7 +453,7 @@ SAO.VariableHelpers.custom = {
                     end
                     assertsafe(unitTarget == "player");
 
-                    if generatorSpellIDs[spellID] then
+                    if generatorMapOfSpellIDs[spellID] then
                         SAO:Debug(Module, "Generator spell cast, generated state activated");
                         cancelMaxDurationTimer(state);
 
@@ -461,7 +465,7 @@ SAO.VariableHelpers.custom = {
                             state.generated = false;
                             bucket:setCustom(false);
                         end);
-                    elseif spenderSpellIDs[spellID] then
+                    elseif spenderMapOfSpellIDs[spellID] then
                         SAO:Debug(Module, "Spender spell cast, generated state reset");
                         cancelMaxDurationTimer(state);
 
