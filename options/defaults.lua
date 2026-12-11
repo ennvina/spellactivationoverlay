@@ -448,9 +448,12 @@ SAO.defaults = {
                 [1299796] = { -- Insight (Forever)
                     [0] = true,
                 },
-                [1311703] = { -- Echo of Command (Forever) representing Unsealed Wrath
-                    [3] = true,
-                },
+                [1311703] = { [0] = "min_stacks:3" }, -- Echo of Command (Forever)
+                [1311701] = { [0] = "min_stacks:1" }, -- Echo of Fury (Forever)
+                [1311704] = { [0] = "min_stacks:1" }, -- Echo of Righteousness (Forever)
+                [1311705] = { [0] = "min_stacks:1" }, -- Echo of Justice (Forever)
+                [1328198] = { [0] = "min_stacks:1" }, -- Echo of Light (Forever)
+                [1328206] = { [0] = "min_stacks:1" }, -- Echo of Wisdom (Forever)
                 [1323419] = { -- Revelation (Forever)
                     [0] = true,
                 },
