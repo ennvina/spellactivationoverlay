@@ -397,8 +397,8 @@ local function useOverpower()
     local projectModernOverpower = SAO.FOREVER;
     if SAO.IsProject(projectModernOverpower) then
         local overpowerTimeout = 5; -- Overpower will end after 5 seconds no matter what, unless refreshed by another parry
-        local overpowerSpellIDs = { [7384] = true, [7887] = true, [11584] = true, [11585] = true };
-        assertsafe(overpowerSpellIDs[overpower] == true); -- Make sure 'overpower' matches one of the spell IDs in the list
+        local overpowerSpellIDs = { 7384, 7887, 11584, 11585 };
+        assertsafe(tContains(overpowerSpellIDs, overpower)); -- Make sure 'overpower' matches one of the spell IDs in the list
 
         SAO:CreateEffect(
             "overpower",
