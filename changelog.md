@@ -1,6 +1,6 @@
 ## SpellActivationOverlay Changelog
 
-#### v3.1.6 (2026-12-11)
+#### v3.1.6 (2026-12-12)
 
 Thank you to our amazing contributors for helping out. Thanks!
 - NøxyS for the amazing on Ghostly Strike. Legend!
