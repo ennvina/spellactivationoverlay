@@ -182,18 +182,18 @@ local migrations = {
         end
     end},
 
-    {"3.1.5", function(db, previousClasses)
-        local previousPaladinAlerts = previousClasses and previousClasses.PALADIN and previousClasses.PALADIN.alert;
-        if SAO.IsForever() and previousPaladinAlerts then
-            local command = previousPaladinAlerts[1311703]; -- Echo of Command represented all echoes
-            if command and command[0] == nil and type(command[3]) == 'boolean' then
-                local echoes = { 1311703, 1311701, 1311704, 1311705, 1328198, 1328206 };
-                for _, spellID in ipairs(echoes) do
-                    local previous = previousPaladinAlerts[spellID];
-                    if not previous or previous[0] == nil then
-                        overwriteOption(db, "PALADIN", "alert", spellID, 0, command[3] and "min_stacks:3" or false);
+    {"3.1.6", function(db)
+        if SAO.IsForever() then
+            local commandSpellID = 1311703; -- Echo of Command represented all echoes
+            local command = db.classes["PALADIN"]["alert"][commandSpellID];
+            if command and type(command[3]) == 'boolean' then
+                if not command[3] then
+                    local echoes = { 1311703, 1311701, 1311704, 1311705, 1328198, 1328206 };
+                    for _, spellID in ipairs(echoes) do
+                        overwriteOption(db, "PALADIN", "alert", spellID, 0, false);
                     end
                 end
+                overwriteOption(db, "PALADIN", "alert", commandSpellID, 3, nil);
             end
         end
     end},
@@ -202,9 +202,6 @@ local migrations = {
 -- Load database and use default values if needed
 function SAO.LoadDB(self)
     local db = SpellActivationOverlayDB or {};
-
-    -- Preserve pre-merge class settings so migrations can distinguish them from defaults.
-    local previousClasses = db.classes and CopyTable(db.classes);
 
     if not db.alert then
         db.alert = {};
@@ -286,7 +283,7 @@ function SAO.LoadDB(self)
 
         -- Apply migration function, if applicable
         if not db.version or db.version < copper then
-            func(db, previousClasses);
+            func(db);
             SAO:Info(Module, SAO:migratedOptions(version));
         end
 

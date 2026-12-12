@@ -58,7 +58,7 @@ local function setSelectBoxValue(sb, subValues, value)
     end
 end
 
-local function refreshOption(auraID)
+local function refreshOption(classFile, optionType, auraID, id)
     local bucket = SAO:GetBucketBySpellID(auraID);
     if bucket then
         bucket:reset();
@@ -76,7 +76,7 @@ local function createSelectBox(self, cb, classFile, optionType, auraID, id, subV
             setSelectBoxValue(sb, subValues, arg1);
             SpellActivationOverlayDB.classes[classFile][optionType][auraID][id] = arg1;
             if onChange and onChange(arg1) then
-                refreshOption(auraID);
+                refreshOption(classFile, optionType, auraID, id);
             end
             CloseDropDownMenus();
         end
@@ -143,7 +143,7 @@ function SAO.AddOption(self, optionType, auraID, id, subValues, applyTextFunc, t
         setSelectBoxEnabled(sb, not not value and SpellActivationOverlayDB[optionType].enabled);
         setSelectBoxValue(sb, subValues, value);
         if onChange and onChange(value) then
-            refreshOption(auraID);
+            refreshOption(classFile, optionType, auraID, id);
         end
     end
 
@@ -164,7 +164,7 @@ function SAO.AddOption(self, optionType, auraID, id, subValues, applyTextFunc, t
             onChange(SpellActivationOverlayDB.classes[classFile][optionType][auraID][id]);
         end
 
-        refreshOption(auraID);
+        refreshOption(classFile, optionType, auraID, id);
     end);
 
     cb:SetSize(20, 20);
