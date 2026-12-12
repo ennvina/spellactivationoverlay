@@ -379,12 +379,12 @@ local function useArtOfWar()
 end
 
 local unsealedWrathEchoes = {
-    { spellID = 1311703, color = { 242, 77, 12, 255 } }, -- Echo of Command
-    { spellID = 1311701, color = { 144, 42, 4, 255 } }, -- Echo of Fury
-    { spellID = 1311704, color = { 190, 195, 191, 255 } }, -- Echo of Righteousness
-    { spellID = 1311705, color = { 122, 95, 74, 255 } }, -- Echo of Justice
-    { spellID = 1328198, color = { 213, 155, 95, 255 } }, -- Echo of Light
-    { spellID = 1328206, color = { 36, 150, 214, 255 } }, -- Echo of Wisdom
+    { spellID = 1311703, color = { 242, 77, 12 } }, -- Echo of Command
+    { spellID = 1311701, color = { 144, 42, 4 } }, -- Echo of Fury
+    { spellID = 1311704, color = { 190, 195, 191 } }, -- Echo of Righteousness
+    { spellID = 1311705, color = { 122, 95, 74 } }, -- Echo of Justice
+    { spellID = 1328198, color = { 213, 155, 95 } }, -- Echo of Light
+    { spellID = 1328206, color = { 36, 150, 214 } }, -- Echo of Wisdom
 };
 local appliedUnsealedWrathOptions = {};
 
