@@ -4,6 +4,9 @@
 ## Classes
 ### :paladin:  Paladin
 The wording Unsealed Wrath options are less confusing (Forever)
+## Bug Fixes
+### :warrior:  Warrior
+Overpower no longer triggers before learning the ability (Forever)
 ## Known Limitations
 ## Miscellaneous
 ## Contributors
