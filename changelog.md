@@ -1,6 +1,6 @@
 ## SpellActivationOverlay Changelog
 
-#### v3.2.0 (2026-12-xx)
+#### v3.2.0 (2026-12-14)
 
 Thank you to our amazing contributors for helping out. Thanks!
 - starcrossedhero for the carrying Unsealed Wrath options. Legend!
