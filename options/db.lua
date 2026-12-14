@@ -182,7 +182,7 @@ local migrations = {
         end
     end},
 
-    {"3.1.6", function(db)
+    {"3.2.0", function(db)
         if SAO.IsForever() then
             local commandSpellID = 1311703; -- Echo of Command represented all echoes
             local command = db.classes["PALADIN"]["alert"][commandSpellID];
