@@ -60,8 +60,8 @@ end
 
 local function refreshOption(classFile, optionType, auraID, id)
     local bucket = SAO:GetBucketBySpellID(auraID);
-    if bucket then
-        bucket:reset();
+    if bucket then -- Bucket may not exist with this auraID, especially for fake spell IDs
+        bucket:reset(); -- Reset hash to force re-display if needed
         bucket.trigger:manualCheckAll();
         bucket:checkOption();
     end

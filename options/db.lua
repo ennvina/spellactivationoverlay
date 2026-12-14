@@ -182,12 +182,21 @@ local migrations = {
         end
     end},
 
-    {"3.1.6", function(db)
+    {"3.2.0", function(db)
         if SAO.IsForever() then
             local commandSpellID = 1311703; -- Echo of Command represented all echoes
-            local command = db.classes["PALADIN"]["alert"][commandSpellID];
-            if command and type(command[3]) == 'boolean' then
-                if not command[3] then
+            local commandOption = db.classes["PALADIN"]["alert"][commandSpellID];
+            local mustTransferCommand = commandOption and type(commandOption[3]) == 'boolean' and type(commandOption[1]) == 'nil';
+            -- Testing "type(commandOption[3]) == 'boolean' and type(commandOption[1]) == 'nil'" ensures the player is transitioning from pre-3.2.0 to post-3.2.0
+            -- Very first installation: commandOption[3] is nil -> mustTransferCommand = false
+            -- First run after a pre-3.2.0 installation: commandOption[3] is either true or false, and type(commandOption[1]) is 'nil' -> mustTransferCommand = true
+            -- Any run after a post-3.2.0: commandOption[3] is either true or false, and type(commandOption[1]) is 'boolean' -> mustTransferCommand = false
+            print("mustTransferCommand:", mustTransferCommand)
+            if mustTransferCommand then
+                local hadCommand = commandOption[3];
+                if hadCommand then
+                    -- Nothing to do: the copy of default values have already set the correct values to all echoes
+                else
                     local echoes = { 1311703, 1311701, 1311704, 1311705, 1328198, 1328206 };
                     for _, spellID in ipairs(echoes) do
                         overwriteOption(db, "PALADIN", "alert", spellID, 0, false);

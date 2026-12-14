@@ -1,9 +1,20 @@
 ## SpellActivationOverlay Changelog
 
+#### v3.2.0 (2026-12-xx)
+
+Thank you to our amazing contributors for helping out. Thanks!
+- starcrossedhero for the carrying Unsealed Wrath options. Legend!
+
+Updated Spell Alerts
+- Paladin's Unsealed Wrath options have been reworked (Forever)
+- By default, Echo of Command triggers at 3 stacks only
+- By default, all other echoes trigger at any stacks
+- As usual, settings are available from the options panel: /sao
+
 #### v3.1.6 (2026-12-12)
 
 Thank you to our amazing contributors for helping out. Thanks!
-- NøxyS for the amazing on Ghostly Strike. Legend!
+- NøxyS for the amazing tests and feedback on Ghostly Strike. Legend!
 
 Bug Fixes
 - Rogue's Ambush no longer glows when Ghostly Strike misses (Forever)
