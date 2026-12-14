@@ -181,6 +181,22 @@ local migrations = {
             transferOption(db, "MAGE", "alert", spellID, 0, spellID, 3);
         end
     end},
+
+    {"3.1.6", function(db)
+        if SAO.IsForever() then
+            local commandSpellID = 1311703; -- Echo of Command represented all echoes
+            local command = db.classes["PALADIN"]["alert"][commandSpellID];
+            if command and type(command[3]) == 'boolean' then
+                if not command[3] then
+                    local echoes = { 1311703, 1311701, 1311704, 1311705, 1328198, 1328206 };
+                    for _, spellID in ipairs(echoes) do
+                        overwriteOption(db, "PALADIN", "alert", spellID, 0, false);
+                    end
+                end
+                overwriteOption(db, "PALADIN", "alert", commandSpellID, 3, nil);
+            end
+        end
+    end},
 }
 
 -- Load database and use default values if needed
