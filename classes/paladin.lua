@@ -465,7 +465,7 @@ local function loadUnsealedWrathOptions(self)
 
     local values = {};
     for stacks = 1, 3 do
-        local text = SAO:NbStacks(stacks);
+        local text = stacks < 3 and SAO:NbStacks(stacks, 3) or SAO:NbStacks(stacks);
         tinsert(values, { value = "min_stacks:"..stacks, text = text, width = 4 });
     end
     local echoOptions = {};
