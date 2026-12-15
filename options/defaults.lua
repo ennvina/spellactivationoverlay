@@ -788,6 +788,9 @@ SAO.defaults = {
                     [73920]  = false, -- Healing Rain (Cataclysm)
                     [117014] = false, -- Elemental Blast (Mists of Pandaria)
                 },
+                [408498] = { -- Maelstrom Weapon talent (Forever) - not the buff, to avoid conflict
+                    [403] = true, -- Lightning Bolt
+                },
                 [408505] = { -- Maelstrom Weapon (Season of Discovery)
                     [403]   = false, -- Lightning Bolt
                     [421]   = false, -- Chain Lightning

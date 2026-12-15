@@ -5,6 +5,9 @@
 Options Panel
 - The wording Paladin's Unsealed Wrath options are less confusing (Forever)
 
+New Glowing Button
+- Shaman's Lightning Bolt, at 5 stacks of Maelstrom Weapon (Forever)
+
 Bug Fixes
 - Warrior's Overpower no longer triggers before learning the ability (Forever)
 

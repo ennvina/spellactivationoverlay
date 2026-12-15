@@ -354,6 +354,56 @@ SAO.VariableHelpers.custom = {
         }
     end,
 
+    createPropForInstantCast = function(instantSpellID, nonInstantSpellID)
+        local getCastTime = function(spellID)
+            if C_Spell and C_Spell.GetSpellInfo then
+                local spellInfo = C_Spell.GetSpellInfo(spellID);
+                if not spellInfo or (issecretvalue and issecretvalue(spellInfo.castTime)) then
+                    return nil;
+                end
+                return spellInfo.castTime;
+            end
+
+            local _, _, _, castTime = GetSpellInfo(spellID);
+            return castTime;
+        end;
+
+        local isActivated = function(bucket, state)
+            local isInstantSpellKnown = IsSpellKnownOrOverridesKnown == nil
+                or IsSpellKnownOrOverridesKnown(instantSpellID);
+            if not isInstantSpellKnown then
+                return false;
+            end
+
+            local instantCastTime = getCastTime(instantSpellID);
+            if type(instantCastTime) ~= 'number' or instantCastTime ~= 0 then
+                return false;
+            end
+
+            if nonInstantSpellID ~= nil then
+                local nonInstantCastTime = getCastTime(nonInstantSpellID);
+                if type(nonInstantCastTime) ~= 'number' or nonInstantCastTime == 0 then
+                    return false;
+                end
+            end
+
+            return true;
+        end;
+
+        return {
+            isActivated = isActivated,
+            events = {
+                [{"UNIT_AURA", "player"}] = function(bucket, state, unitTarget)
+                    assertsafe(unitTarget == "player");
+                    bucket:setCustom(isActivated(bucket, state));
+                end,
+                ["PLAYER_DEAD"] = function(bucket, state)
+                    bucket:setCustom(false);
+                end,
+            },
+        }
+    end,
+
     createPropForOverpower = function(overpowerSpellIDs, maxDuration, mandatorySpellID)
         local overpowerMapOfSpellIDs = createMapOfSpellIDs(overpowerSpellIDs);
         if not mandatorySpellID then

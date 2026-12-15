@@ -255,7 +255,6 @@ local function useMaelstromWeapon(self)
         end
     end
 
-
     self:CreateEffect(
         "maelstrom_weapon",
         SAO.FOREVER + SAO.SOD + SAO.WRATH_AND_ONWARD - SAO.RETAIL,
@@ -298,6 +297,17 @@ local function useMaelstromWeapon(self)
                 -- Force refresh on a regular basis, because the game client does not send the correct SPELL_AURA_REFRESH events
                 [SAO.SOD] = { onRepeat = function(bucket) bucket:refresh(); end },
             },
+        }
+    );
+
+    self:CreateEffect(
+        "maelstrom_weapon_lb_forever",
+        SAO.FOREVER,
+        408498, -- Maelstrom Weapon (talent) - not the buff, to avoid conflict with the "aura" effect
+        "custom",
+        {
+            custom = SAO.VariableHelpers.custom.createPropForInstantCast(lightningBolt, healingWave),
+            button = lightningBolt,
         }
     );
 end
