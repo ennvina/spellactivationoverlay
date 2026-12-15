@@ -1,5 +1,13 @@
 ## SpellActivationOverlay Changelog
 
+#### v3.2.1 (2026-12-xx)
+
+Options Panel
+- The wording Paladin's Unsealed Wrath options are less confusing (Forever)
+
+Bug Fixes
+- Warrior's Overpower no longer triggers before learning the ability (Forever)
+
 #### v3.2.0 (2026-12-14)
 
 Thank you to our amazing contributors for helping out. Thanks!

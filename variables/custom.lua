@@ -3,6 +3,7 @@ local Module = "custom"
 
 -- Optimize frequent calls
 local EnumComboPoints = Enum and Enum.PowerType and Enum.PowerType.ComboPoints or 4
+local IsSpellKnownOrOverridesKnown = IsSpellKnownOrOverridesKnown
 
 -- Does the current custom variable match one of the expected values
 local HASH_CUSTOM_ACTIVATED   = 0x20000000
@@ -353,8 +354,14 @@ SAO.VariableHelpers.custom = {
         }
     end,
 
-    createPropForOverpower = function(overpowerSpellIDs, maxDuration)
+    createPropForOverpower = function(overpowerSpellIDs, maxDuration, mandatorySpellID)
         local overpowerMapOfSpellIDs = createMapOfSpellIDs(overpowerSpellIDs);
+        if not mandatorySpellID then
+            mandatorySpellID = overpowerSpellIDs[1]; -- Assume the first spell ID is the mandatory one if not provided
+        end
+        if not C_Spell.GetSpellInfo(mandatorySpellID) then --[[BEGIN_DEV_ONLY]]
+            SAO:Error(Module, "Invalid mandatory spell ID", tostring(mandatorySpellID));
+        end --[[END_DEV_ONLY]]
         return {
             isActivated = function(bucket, state)
                 return state.overpowered == true;
@@ -389,7 +396,12 @@ SAO.VariableHelpers.custom = {
 
                     state.nbComboPoints = nbComboPoints;
 
-                    if hasWonComboPoints then
+                    local isMandatorySpellKnown = IsSpellKnownOrOverridesKnown == nil or IsSpellKnownOrOverridesKnown(mandatorySpellID);
+                    if hasWonComboPoints and not isMandatorySpellKnown then
+                        SAO:Debug(Module, "Combo points increased but mandatory spell not known");
+                    end
+
+                    if hasWonComboPoints and isMandatorySpellKnown then
                         SAO:Debug(Module, "Combo points increased"..", ".."meaning Overpower is available");
                         cancelMaxDurationTimer(state);
 
