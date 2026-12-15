@@ -4,6 +4,9 @@
 ## Classes
 ### :paladin:  Paladin
 The wording Unsealed Wrath options are less confusing (Forever)
+### :shaman:  Shaman
+New Glowing Button
+- Lightning Bolt, at 5 stacks of Maelstrom Weapon (Forever)
 ## Bug Fixes
 ### :warrior:  Warrior
 Overpower no longer triggers before learning the ability (Forever)
