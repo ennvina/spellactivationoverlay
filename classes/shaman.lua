@@ -303,11 +303,12 @@ local function useMaelstromWeapon(self)
     self:CreateEffect(
         "maelstrom_weapon_lb_forever",
         SAO.FOREVER,
-        408498, -- Maelstrom Weapon (talent) - not the buff, to avoid conflict with the "aura" effect
+        maelstromWeaponTalent, -- Maelstrom Weapon (talent) - not the buff, to avoid conflict with the "aura" effect
         "custom",
         {
+            talent = maelstromWeaponTalent, -- Unnecessary in practice, but marks the intent
             custom = SAO.VariableHelpers.custom.createPropForInstantCast(lightningBolt, healingWave),
-            button = lightningBolt,
+            button = { spellID = lightningBolt, option = { talentSubText = self:NbStacks(5) } },
         }
     );
 end

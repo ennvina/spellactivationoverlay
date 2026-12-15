@@ -14,7 +14,8 @@ Overpower no longer triggers before learning the ability (Forever)
 ## Miscellaneous
 ## Contributors
 Shout-out to our amazing contributors
-- 
+- Takezow suggesting Lightning Bolt + Maelstrom Weapon and for giving hints
+- The Panda for suggesting and testing Lightning Bolt + Maelstrom Weapon
 Thanks!
 
 As always, the latest release is available on [CurseForge](https://www.curseforge.com/wow/addons/spellactivationoverlay) / [GitHub](https://github.com/ennvina/spellactivationoverlay/releases/latest) / [Discord](https://discord.com/channels/1013194771969355858/1379111832207228938)

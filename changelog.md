@@ -1,6 +1,10 @@
 ## SpellActivationOverlay Changelog
 
-#### v3.2.1 (2026-12-xx)
+#### v3.2.1 (2026-12-15)
+
+Thank you to our amazing contributors for helping out. Thanks!
+- Takezow suggesting Lightning Bolt + Maelstrom Weapon and for giving hints
+- The Panda for suggesting and testing Lightning Bolt + Maelstrom Weapon
 
 Options Panel
 - The wording Paladin's Unsealed Wrath options are less confusing (Forever)
