@@ -21,6 +21,7 @@ local function promoteAura(aura)
             combatOnly = aura[13],
             text = true,
             hash = hash.hash,
+            key = nil,
         }
     end
     if aura[11] then

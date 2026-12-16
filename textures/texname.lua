@@ -22,6 +22,8 @@ local mapping =
     ["2851787"]	= "Demonic Core", 
     ["2888300"]	= "Demonic Core Green",
     ["511469"] 	= "Denounce",
+    -- Denounce with only the central sword visuals
+    ["30000007"] 	= "Denounce Sword",
     ["1057288"]	= "Echo of the Elements",
     ["450914"] 	= "Eclipse Moon",
     ["450915"] 	= "Eclipse Sun",
@@ -164,6 +166,7 @@ local availableTextures = {
   ["blood_surge"] = true,
   ["brain_freeze"] = true,
   ["daybreak"] = true,
+  ["denounce_sword"] = true,
   ["echo_of_the_elements"] = true,
   ["eclipse_moon"] = true,
   ["eclipse_sun"] = true,

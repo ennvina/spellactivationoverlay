@@ -1,5 +1,13 @@
 ## SpellActivationOverlay Changelog
 
+#### v3.2.2 (2026-12-xx)
+
+Thank you to our amazing contributors for helping out. Thanks!
+- Silenced24 and morgoth_dl for sending feedback about Unsealed Wrath
+
+Updated Spell Alerts
+- Paladin's Unsealed Wrath coloring schemes have been re-designed (Forever)
+
 #### v3.2.1 (2026-12-15)
 
 Thank you to our amazing contributors for helping out. Thanks!
