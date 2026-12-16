@@ -414,15 +414,45 @@ local function useUnsealedWrath()
 
     for _, echo in ipairs(unsealedWrathEchoes) do
         local options = SAO:GetOverlayOptions(echo.spellID);
-        updateUnsealedWrathOptions(echo.spellID, options[0]);
+        if options then --[[DEV_ONLY]]
+            updateUnsealedWrathOptions(echo.spellID, options[0]);
+        else --[[BEGIN_DEV_ONLY]]
+            SAO:Error(Module, "No overlay options found for "..echo.spellID);
+        end --[[END_DEV_ONLY]]
 
         local overlays = {};
-        for stacks = 1, 3 do
+
+        local addEchoOverlay = function(stacks, texture, desaturate, color, alpha, text, levelOffset, key)
             tinsert(overlays, {
-                stacks = stacks, texture = "denounce", position = "Top",
-                color = echo.color, desaturate = true, option = false,
+                stacks = stacks,
+                option = false,
+                texture = texture, position = "Top", key = (key or "base"),
+                desaturate = desaturate, color = color, alpha = alpha,
+                text = text, level = SAO.Constants.DefaultLevel + (levelOffset or 0),
             });
         end
+
+        -- Select mode for displaying overlays:
+        -- 1 = Denounce texture for all echoes
+        -- 2 = Denounce texture with full recolor, one color per echo
+        -- 3 = Denounce base texture + Recolored Sword
+        local mode = 3;
+
+        for stacks = 1, 3 do
+            if mode == 1 then
+                addEchoOverlay(stacks, "denounce", false);
+            elseif mode == 2 then
+                addEchoOverlay(stacks, "denounce", true, echo.color);
+            elseif mode == 3 then
+                -- Denounce Sword is before, because if the aura becomes non-secret, only the last one is displayed
+                -- And the full Denounce overlay is more important than the Sword only
+                addEchoOverlay(stacks, "denounce_sword", true, echo.color, 222, false, 2, "highlight");
+                addEchoOverlay(stacks, "denounce", false);
+            else
+                SAO:Error(Module, "Invalid overlay mode", tostring(mode));
+            end
+        end
+
         SAO:CreateEffect(
             "unsealed_wrath_"..echo.spellID,
             SAO.FOREVER,
