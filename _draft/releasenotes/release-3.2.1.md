@@ -1,6 +1,5 @@
 # SpellActivationOverlay 3.2.1
 @here I am pleased to announce the newest release of SpellActivationOverlay, version 3.2.1
-## General
 ## Classes
 ### :paladin:  Paladin
 The wording Unsealed Wrath options are less confusing (Forever)
@@ -10,8 +9,6 @@ New Glowing Button
 ## Bug Fixes
 ### :warrior:  Warrior
 Overpower no longer triggers before learning the ability (Forever)
-## Known Limitations
-## Miscellaneous
 ## Contributors
 Shout-out to our amazing contributors
 - Takezow suggesting Lightning Bolt + Maelstrom Weapon and for giving hints
