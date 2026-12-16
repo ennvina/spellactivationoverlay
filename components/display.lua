@@ -111,6 +111,7 @@ SAO.Display = {
             combatOnly = overlay.combatOnly == true, -- false by default
             -- Added for aura containers
             hash = overlay.hash,
+            key = overlay.key,
             macroCondition = self.parent:craftMacroCondition(overlay.hash),
             auraContainerItem = nil, -- Possibly set below
         }

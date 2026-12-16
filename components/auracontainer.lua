@@ -562,6 +562,10 @@ SAO.AuraContainer = {
             ("_hash:"..tostring(overlay.hash)) ..
             ("_pos:"..overlay.position)
 
+        if overlay.key then
+            id = id .. ("_key:"..tostring(overlay.key))
+        end
+
         if self.items[id] then
             SAO:Error(Module, "Overlay already registered for id "..tostring(id))
             return

@@ -45,6 +45,7 @@ local Module = "effect"
         desaturate = false, -- Default is false
         pulse = true, -- Default is true
         text = true, -- Default is true
+        key = nil, -- Default is nil
         option = { -- Default is true
             setupHash = "aura_stacks=any", -- Default is hash from overlay, must be built by Hash:toString()
             testHash = "aura_stacks=5", -- Default is nil, which defaults to setupHash, must be built by Hash:toString()
@@ -305,6 +306,7 @@ local function addOneOverlay(overlays, overlayConfig, project, default, triggers
         desaturate = getValueOrDefault(overlayConfig.desaturate, default.desaturate),
         pulse = getValueOrDefault(overlayConfig.pulse, default.pulse),
         text = getValueOrDefault(overlayConfig.text, default.text),
+        key = overlayConfig.key or default.key,
         option = mergeOption(default.option, overlayConfig.option),
     }
 
@@ -756,6 +758,7 @@ local function RegisterNativeEffectNow(self, effect)
             local text = overlay.text ~= false;
             local combatOnly = overlay.combatOnly == true or effect.combatOnly == true;
             local hash = overlay.hash;
+            local key = overlay.key;
 
             local overlayPod = {
                 stacks = nil, -- Not set, to use hash instead
@@ -771,6 +774,7 @@ local function RegisterNativeEffectNow(self, effect)
                 combatOnly = combatOnly,
                 text = text,
                 hash = hash,
+                key = key,
             }
 
             self.BucketManager:addEffectOverlay(bucket, overlayPod);
