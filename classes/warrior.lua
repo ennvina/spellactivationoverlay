@@ -859,6 +859,10 @@ local function useRegicide()
     );
 end
 
+local function useEnchants()
+    SAO:CreateCrusaderEffect();
+end
+
 local function registerClass(self)
     -- Counters
     useOverpower();
@@ -886,6 +890,7 @@ local function registerClass(self)
 
     -- Items
     useRegicide();
+    useEnchants();
 end
 
 SAO.Class["WARRIOR"] = {

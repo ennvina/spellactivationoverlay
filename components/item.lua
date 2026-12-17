@@ -93,3 +93,23 @@ function SAO:CreateInsightEffect(label)
         }
     );
 end
+
+function SAO:CreateCrusaderEffect()
+    self:CreateEffect(
+        "crusader_enchant",
+        SAO.FOREVER,
+        20007, -- Holy Strength (buff)
+        "aura",
+        {
+            overlay = {
+                texture = "art_of_war",
+                position = "Left + Right (Flipped)", outer = 1,
+                level = SAO.Constants.DefaultLevel - 1,
+                color = SAO.Constants.OverlayGenericColors.Damage,
+                alpha = 200,
+                pulse = false,
+                option = { subText = WEAPON_ENCHANTMENT },
+            },
+        }
+    );
+end

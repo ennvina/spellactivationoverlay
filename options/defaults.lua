@@ -70,6 +70,9 @@ SAO.defaults = {
                 [16870] = { -- Omen of Clarity
                     [0] = true,
                 },
+                [20007] = { -- Holy Strength (Forever)
+                    [0] = true,
+                },
                 [135700] = { -- Omen of Clarity, Feral (Mists of Pandaria)
                     [0] = true,
                 },
@@ -413,6 +416,9 @@ SAO.defaults = {
         },
         ["PALADIN"] = {
             alert = {
+                [20007] = { -- Holy Strength (Forever)
+                    [0] = true,
+                },
                 [53672] = { -- Infusion of Light (Forever)
                     [0] = true,
                 },
@@ -675,6 +681,9 @@ SAO.defaults = {
                 [14251] = { -- Riposte (Forever, Era - Wrath)
                     [0] = "cd:off",
                 },
+                [20007] = { -- Holy Strength (Forever)
+                    [0] = true,
+                },
                 [462707] = { -- Cutthroat (Season of Discovery)
                     [0] = true,
                 },
@@ -711,6 +720,9 @@ SAO.defaults = {
             alert = {
                 [16246] = { -- Elemental Focus
                     [0] = SAO.IsProject(SAO.ERA + SAO.TBC + SAO.WRATH) and "echo_of_the_elements" or true,
+                },
+                [20007] = { -- Holy Strength (Forever)
+                    [0] = true,
                 },
                 [27775] = { -- Representative spell ID of Stormstrike debuff (Forever)
                     [0] = true,
@@ -944,6 +956,9 @@ SAO.defaults = {
                 },
                 [7887] = { -- Overpower (Rank 2) (Forever)
                     [-1] = true,
+                },
+                [20007] = { -- Holy Strength (Forever)
+                    [0] = true,
                 },
                 [52437] = { -- Sudden Death (Wrath+)
                     [0] = true, -- any stacks (up to 2 stacks with tier 10)

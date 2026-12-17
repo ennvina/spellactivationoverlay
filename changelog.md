@@ -5,6 +5,13 @@
 Thank you to our amazing contributors for helping out. Thanks!
 - Silenced24 and morgoth_dl for sending feedback about Unsealed Wrath
 
+New Spell Alert for Weapon Enchantment: Holy Strength a.k.a. Crusader (Forever)
+- Druid
+- Paladin
+- Rogue
+- Shaman
+- Warrior
+
 Updated Spell Alerts
 - Paladin's Unsealed Wrath coloring schemes have been re-designed (Forever)
 
