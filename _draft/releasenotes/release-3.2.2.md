@@ -1,10 +1,24 @@
 # SpellActivationOverlay 3.2.2
 @here I am pleased to announce the newest release of SpellActivationOverlay, version 3.2.2
 ## General
-## Paladin
+## Classes
+### :druid:  Druid
+New Spell Alert
+- Weapon Enchantment: Holy Strength, a.k.a. Crusader (Forever)
 ### :paladin:  Paladin
+New Spell Alert
+- Weapon Enchantment: Holy Strength, a.k.a. Crusader (Forever)
 Updated Spell Alerts
 - Unsealed Wrath coloring schemes have been re-designed (Forever)
+### :rogue:  Rogue
+New Spell Alert
+- Weapon Enchantment: Holy Strength, a.k.a. Crusader (Forever)
+### :shaman:  Shaman
+New Spell Alert
+- Weapon Enchantment: Holy Strength, a.k.a. Crusader (Forever)
+### :warrior:  Warrior
+New Spell Alert
+- Weapon Enchantment: Holy Strength, a.k.a. Crusader (Forever)
 ## Bug Fixes
 ## Known Limitations
 ## Miscellaneous

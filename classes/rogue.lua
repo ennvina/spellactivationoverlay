@@ -325,6 +325,10 @@ local function useGhostlyStrike()
     );
 end
 
+local function useEnchants()
+    SAO:CreateCrusaderEffect();
+end
+
 local function registerClass(self)
     useMurderousIntent();
     useRemorselessAttacks();
@@ -334,6 +338,7 @@ local function registerClass(self)
     useDispatch();
     useShank();
     useGhostlyStrike();
+    useEnchants();
 end
 
 SAO.Class["ROGUE"] = {

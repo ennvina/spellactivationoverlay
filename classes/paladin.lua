@@ -590,6 +590,7 @@ local function registerClass(self)
     -- Enchantments
     SAO:CreateRevelationEffect("revelation_paladin", 1323419); -- 1323419 Paladin buff
     SAO:CreateInsightEffect("insight_paladin");
+    SAO:CreateCrusaderEffect();
 end
 
 local function loadOptions(self)

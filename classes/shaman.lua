@@ -457,6 +457,7 @@ local function registerClass(self)
     self:RegisterAuraSoulPreserver("soul_preserver_shaman", 60515); -- 60515 = Shaman buff
     self:CreateRevelationEffect("revelation_shaman", 1323418); -- 1323418 Shaman buff
     self:CreateInsightEffect("insight_shaman");
+    self:CreateCrusaderEffect();
 end
 
 local function loadOptions(self)
