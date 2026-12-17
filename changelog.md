@@ -1,6 +1,6 @@
 ## SpellActivationOverlay Changelog
 
-#### v3.2.2 (2026-12-xx)
+#### v3.2.2 (2026-12-17)
 
 Thank you to our amazing contributors for helping out. Thanks!
 - Silenced24 and morgoth_dl for sending feedback about Unsealed Wrath

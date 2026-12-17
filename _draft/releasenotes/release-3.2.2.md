@@ -1,6 +1,5 @@
 # SpellActivationOverlay 3.2.2
 @here I am pleased to announce the newest release of SpellActivationOverlay, version 3.2.2
-## General
 ## Classes
 ### :druid:  Druid
 New Spell Alert
@@ -19,9 +18,6 @@ New Spell Alert
 ### :warrior:  Warrior
 New Spell Alert
 - Weapon Enchantment: Holy Strength, a.k.a. Crusader (Forever)
-## Bug Fixes
-## Known Limitations
-## Miscellaneous
 ## Contributors
 Shout-out to our amazing contributors
 - Silenced24 and morgoth_dl for sending feedback about Unsealed Wrath
