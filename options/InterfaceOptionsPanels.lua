@@ -233,7 +233,7 @@ function SpellActivationOverlayOptionsPanelMixin:Init()
     xCenterSlider.Text:SetText(xyCenterText[1]..suffixNew);
     _G[xCenterSlider:GetName().."Low"]:SetText(directions[3]);
     _G[xCenterSlider:GetName().."High"]:SetText(directions[4]);
-    xCenterSlider:SetMinMaxValues(-256, 256);
+    xCenterSlider:SetMinMaxValues(-512, 512);
     xCenterSlider:SetValueStep(1);
     xCenterSlider.initialValue = SpellActivationOverlayDB.alert.center.x;
     xCenterSlider:SetValue(xCenterSlider.initialValue);
@@ -246,7 +246,7 @@ function SpellActivationOverlayOptionsPanelMixin:Init()
     yCenterSlider.Text:SetText(xyCenterText[2]..suffixNew);
     _G[yCenterSlider:GetName().."Low"]:SetText(directions[2]);
     _G[yCenterSlider:GetName().."High"]:SetText(directions[1]);
-    yCenterSlider:SetMinMaxValues(-256, 256);
+    yCenterSlider:SetMinMaxValues(-384, 384);
     yCenterSlider:SetValueStep(1);
     yCenterSlider.initialValue = SpellActivationOverlayDB.alert.center.y;
     yCenterSlider:SetValue(yCenterSlider.initialValue);
