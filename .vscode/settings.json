@@ -196,6 +196,7 @@
         "DAMAGER",
         "DISABLE",
         "ENABLE",
+        "ENABLE_SOUNDFX",
         "EXPANSION_NAME0",
         "EXPANSION_NAME1",
         "EXPANSION_NAME2",

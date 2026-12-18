@@ -195,8 +195,10 @@ function SpellActivationOverlayOptionsPanelMixin:Init()
         SAO:ApplySpellAlertOpacity(SpellActivationOverlayDB.alert.enabled ~= wasEnabled);
     end
 
+    local scaleOffsetText = SAO:scaleOffset();
+
     local scaleSlider = SpellActivationOverlayOptionsPanelSpellAlertScaleSlider;
-    scaleSlider.Text:SetText("Scale Factor");
+    scaleSlider.Text:SetText(scaleOffsetText[1]);
     _G[scaleSlider:GetName().."Low"]:SetText(SMALL);
     _G[scaleSlider:GetName().."High"]:SetText(LARGE);
     scaleSlider:SetMinMaxValues(0.25, 2.5);
@@ -209,7 +211,7 @@ function SpellActivationOverlayOptionsPanelMixin:Init()
     end
 
     local offsetSlider = SpellActivationOverlayOptionsPanelSpellAlertOffsetSlider;
-    offsetSlider.Text:SetText("Offset");
+    offsetSlider.Text:SetText(scaleOffsetText[2]);
     _G[offsetSlider:GetName().."Low"]:SetText(NEAR);
     _G[offsetSlider:GetName().."High"]:SetText(FAR);
     offsetSlider:SetMinMaxValues(-200, 400);
@@ -221,10 +223,16 @@ function SpellActivationOverlayOptionsPanelMixin:Init()
         SAO:ApplySpellAlertGeometry();
     end
 
+    local xyCenterText = SAO:xyCenter();
+
+    local directions = SAO:directions();
+
+    local suffixNew = " ("..WrapTextInColorCode(SAO:new(), "FFFF8000")..")";
+
     local xCenterSlider = SpellActivationOverlayOptionsPanelSpellAlertXCenterSlider;
-    xCenterSlider.Text:SetText("X Center");
-    _G[xCenterSlider:GetName().."Low"]:SetText("Left");
-    _G[xCenterSlider:GetName().."High"]:SetText("Right");
+    xCenterSlider.Text:SetText(xyCenterText[1]..suffixNew);
+    _G[xCenterSlider:GetName().."Low"]:SetText(directions[3]);
+    _G[xCenterSlider:GetName().."High"]:SetText(directions[4]);
     xCenterSlider:SetMinMaxValues(-256, 256);
     xCenterSlider:SetValueStep(1);
     xCenterSlider.initialValue = SpellActivationOverlayDB.alert.center.x;
@@ -235,9 +243,9 @@ function SpellActivationOverlayOptionsPanelMixin:Init()
     end
 
     local yCenterSlider = SpellActivationOverlayOptionsPanelSpellAlertYCenterSlider;
-    yCenterSlider.Text:SetText("Y Center");
-    _G[yCenterSlider:GetName().."Low"]:SetText("Down");
-    _G[yCenterSlider:GetName().."High"]:SetText("Up");
+    yCenterSlider.Text:SetText(xyCenterText[2]..suffixNew);
+    _G[yCenterSlider:GetName().."Low"]:SetText(directions[2]);
+    _G[yCenterSlider:GetName().."High"]:SetText(directions[1]);
     yCenterSlider:SetMinMaxValues(-256, 256);
     yCenterSlider:SetValueStep(1);
     yCenterSlider.initialValue = SpellActivationOverlayDB.alert.center.y;
@@ -246,8 +254,11 @@ function SpellActivationOverlayOptionsPanelMixin:Init()
         SpellActivationOverlayDB.alert.center.y = value;
         SAO:ApplySpellAlertGeometry();
     end
+
+    local countdownLabels = SAO:countdownLabels();
+
     local visualCountdownSlider = SpellActivationOverlayOptionsPanelSpellAlertVisualCountdownSlider;
-    visualCountdownSlider.Text:SetText("Visual Countdown");
+    visualCountdownSlider.Text:SetText(countdownLabels[1]);
     _G[visualCountdownSlider:GetName().."Low"]:SetText(DISABLE);
     _G[visualCountdownSlider:GetName().."High"]:SetText(ENABLE);
     visualCountdownSlider:SetMinMaxValues(0, 1);
@@ -260,7 +271,7 @@ function SpellActivationOverlayOptionsPanelMixin:Init()
     end
 
     local textCountdownSlider = SpellActivationOverlayOptionsPanelSpellAlertTextCountdownSlider;
-    textCountdownSlider.Text:SetText("Text Size ("..WrapTextInColorCode("New", "FFFF8000")..")");
+    textCountdownSlider.Text:SetText(countdownLabels[2]);
     _G[textCountdownSlider:GetName().."Low"]:SetText(OFF);
     _G[textCountdownSlider:GetName().."High"]:SetText(LARGE);
     textCountdownSlider:SetMinMaxValues(0, 7);
@@ -273,7 +284,7 @@ function SpellActivationOverlayOptionsPanelMixin:Init()
     end
 
     local soundSlider = SpellActivationOverlayOptionsPanelSpellAlertSoundSlider;
-    soundSlider.Text:SetText("Sound Effect");
+    soundSlider.Text:SetText(ENABLE_SOUNDFX);
     _G[soundSlider:GetName().."Low"]:SetText(DISABLE);
     _G[soundSlider:GetName().."High"]:SetText(ENABLE);
     soundSlider:SetMinMaxValues(0, 1);
@@ -286,7 +297,7 @@ function SpellActivationOverlayOptionsPanelMixin:Init()
     end
 
     local testButton = SpellActivationOverlayOptionsPanelSpellAlertTestButton;
-    testButton:SetText("Toggle Test");
+    testButton:SetText(SAO:toggleTestLabel());
     testButton.fakeSpellID1 = 42;
     testButton.fakeSpellID2 = 43;
     testButton.fakeSpellID3 = 44;
