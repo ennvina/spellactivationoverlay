@@ -221,6 +221,31 @@ function SpellActivationOverlayOptionsPanelMixin:Init()
         SAO:ApplySpellAlertGeometry();
     end
 
+    local xCenterSlider = SpellActivationOverlayOptionsPanelSpellAlertXCenterSlider;
+    xCenterSlider.Text:SetText("X Center");
+    _G[xCenterSlider:GetName().."Low"]:SetText("Left");
+    _G[xCenterSlider:GetName().."High"]:SetText("Right");
+    xCenterSlider:SetMinMaxValues(-256, 256);
+    xCenterSlider:SetValueStep(1);
+    xCenterSlider.initialValue = SpellActivationOverlayDB.alert.center.x;
+    xCenterSlider:SetValue(xCenterSlider.initialValue);
+    xCenterSlider.ApplyValueToEngine = function(self, value)
+        SpellActivationOverlayDB.alert.center.x = value;
+        SAO:ApplySpellAlertGeometry();
+    end
+
+    local yCenterSlider = SpellActivationOverlayOptionsPanelSpellAlertYCenterSlider;
+    yCenterSlider.Text:SetText("Y Center");
+    _G[yCenterSlider:GetName().."Low"]:SetText("Down");
+    _G[yCenterSlider:GetName().."High"]:SetText("Up");
+    yCenterSlider:SetMinMaxValues(-256, 256);
+    yCenterSlider:SetValueStep(1);
+    yCenterSlider.initialValue = SpellActivationOverlayDB.alert.center.y;
+    yCenterSlider:SetValue(yCenterSlider.initialValue);
+    yCenterSlider.ApplyValueToEngine = function(self, value)
+        SpellActivationOverlayDB.alert.center.y = value;
+        SAO:ApplySpellAlertGeometry();
+    end
     local visualCountdownSlider = SpellActivationOverlayOptionsPanelSpellAlertVisualCountdownSlider;
     visualCountdownSlider.Text:SetText("Visual Countdown");
     _G[visualCountdownSlider:GetName().."Low"]:SetText(DISABLE);
@@ -379,6 +404,12 @@ local function okayFunc(self)
     local offsetSlider = SpellActivationOverlayOptionsPanelSpellAlertOffsetSlider;
     offsetSlider.initialValue = offsetSlider:GetValue();
 
+    local xCenterSlider = SpellActivationOverlayOptionsPanelSpellAlertXCenterSlider;
+    xCenterSlider.initialValue = xCenterSlider:GetValue();
+
+    local yCenterSlider = SpellActivationOverlayOptionsPanelSpellAlertYCenterSlider;
+    yCenterSlider.initialValue = yCenterSlider:GetValue();
+
     local visualCountdownSlider = SpellActivationOverlayOptionsPanelSpellAlertVisualCountdownSlider;
     visualCountdownSlider.initialValue = visualCountdownSlider:GetValue();
 
@@ -402,6 +433,8 @@ local function cancelFunc(self)
     local opacitySlider = SpellActivationOverlayOptionsPanelSpellAlertOpacitySlider;
     local scaleSlider = SpellActivationOverlayOptionsPanelSpellAlertScaleSlider;
     local offsetSlider = SpellActivationOverlayOptionsPanelSpellAlertOffsetSlider;
+    local xCenterSlider = SpellActivationOverlayOptionsPanelSpellAlertXCenterSlider;
+    local yCenterSlider = SpellActivationOverlayOptionsPanelSpellAlertYCenterSlider;
     local visualCountdownSlider = SpellActivationOverlayOptionsPanelSpellAlertVisualCountdownSlider;
     local textCountdownSlider = SpellActivationOverlayOptionsPanelSpellAlertTextCountdownSlider;
     local soundSlider = SpellActivationOverlayOptionsPanelSpellAlertSoundSlider;
@@ -412,6 +445,8 @@ local function cancelFunc(self)
         opacitySlider.initialValue,
         scaleSlider.initialValue,
         offsetSlider.initialValue,
+        xCenterSlider.initialValue,
+        yCenterSlider.initialValue,
         visualCountdownSlider.initialValue,
         textCountdownSlider.initialValue,
         soundSlider.initialValue,
@@ -427,6 +462,8 @@ local function defaultFunc(self)
         1, -- opacity
         1, -- scale
         0, -- offset
+        0, -- x center
+        0, -- y center
         1, -- visual countdown
         0, -- text countdown
         SAO.IsProject(SAO.FOREVER + SAO.CATA_AND_ONWARD) and 1 or 0, -- sound
@@ -435,7 +472,7 @@ local function defaultFunc(self)
     );
 end
 
-local function applyAllFunc(self, opacityValue, scaleValue, offsetValue, visualCountdownValue, textCountdownValue, soundValue, isGlowEnabled, classOptions)
+local function applyAllFunc(self, opacityValue, scaleValue, offsetValue, xCenterValue, yCenterValue, visualCountdownValue, textCountdownValue, soundValue, isGlowEnabled, classOptions)
     local opacitySlider = SpellActivationOverlayOptionsPanelSpellAlertOpacitySlider;
     opacitySlider:SetValue(opacityValue);
     if (SpellActivationOverlayDB.alert.opacity ~= opacityValue) then
@@ -458,6 +495,20 @@ local function applyAllFunc(self, opacityValue, scaleValue, offsetValue, visualC
     offsetSlider:SetValue(offsetValue);
     if (SpellActivationOverlayDB.alert.offset ~= offsetValue) then
         SpellActivationOverlayDB.alert.offset = offsetValue;
+        geometryChanged = true;
+    end
+
+    local xCenterSlider = SpellActivationOverlayOptionsPanelSpellAlertXCenterSlider;
+    xCenterSlider:SetValue(xCenterValue);
+    if (SpellActivationOverlayDB.alert.center.x ~= xCenterValue) then
+        SpellActivationOverlayDB.alert.center.x = xCenterValue;
+        geometryChanged = true;
+    end
+
+    local yCenterSlider = SpellActivationOverlayOptionsPanelSpellAlertYCenterSlider;
+    yCenterSlider:SetValue(yCenterValue);
+    if (SpellActivationOverlayDB.alert.center.y ~= yCenterValue) then
+        SpellActivationOverlayDB.alert.center.y = yCenterValue;
         geometryChanged = true;
     end
 

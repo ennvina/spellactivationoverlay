@@ -41,6 +41,7 @@ function SpellActivationOverlay_OnLoad(self)
 
 	self.offset = 0;
 	self.scale = 1;
+	self.center = { x = 0, y = 0 };
 	SpellActivationOverlay_OnChangeGeometry(self);
 
 	self.useTimer = true; -- Should be true if either useVisualCountdown is true or textCountdownScale is greater than 0
@@ -131,6 +132,7 @@ function SpellActivationOverlay_OnChangeGeometry(self)
 	local newSize = 256 * sizeScale + self.offset;
 	-- Resize the parent instead of self because the parent is the one bearing the Size element
 	self:GetParent():SetSize(newSize, newSize);
+	self:GetParent():SetPoint("CENTER", self:GetParent():GetParent(), "CENTER", self.center.x, self.center.y);
 
 	-- Resize existing overlays and prepare variables for future overlays
 	longSide = 256 * sizeScale * self.scale;

@@ -229,6 +229,15 @@ function SAO.LoadDB(self)
     if (type(db.alert.scale) == "nil") then
         db.alert.scale = 1;
     end
+    if (type(db.alert.center) == "nil") then
+        db.alert.center = {};
+    end
+    if (type(db.alert.center.x) == "nil") then
+        db.alert.center.x = 0;
+    end
+    if (type(db.alert.center.y) == "nil") then
+        db.alert.center.y = 0;
+    end
     if (type(db.alert.timer) == "nil" and type(db.alert.countdown) == "nil") then
         db.alert.countdown = { visual = 1, text = 0 };
     end
