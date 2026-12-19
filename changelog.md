@@ -4,6 +4,7 @@
 
 Thank you to our amazing contributors for helping out. Thanks!
 - Vidget, KohtasLive and Narthe for suggesting spell alert shifts
+- xh43k, Ryders and neydiki for reporting the Overpower issue
 
 Bump in TOC file for Forever PTR
 
