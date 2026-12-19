@@ -3,16 +3,9 @@
 ## General
 ### Spell Alerts
 Spell alerts can now be shifted away from the center. There are 2 new sliders: X Center and Y Center. They are available from the options panel: `/sao`
-## Classes
-### :class:  Class
-New Spell Alerts
-- 
-New Glowing Buttons
-- 
 ## Bug Fixes
 ### :warrior:  Warrior
 Overpower could sometimes fail to trigger outside of Battle Stance (Forever)
-## Known Limitations
 ## Miscellaneous
 All texts related to spell alerts have been translated in the options panel.
 

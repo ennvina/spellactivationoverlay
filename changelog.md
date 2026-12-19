@@ -1,6 +1,6 @@
 ## SpellActivationOverlay Changelog
 
-#### v3.2.3 (2026-12-xx)
+#### v3.2.3 (2026-12-19)
 
 Thank you to our amazing contributors for helping out. Thanks!
 - Vidget, KohtasLive and Narthe for suggesting spell alert shifts
