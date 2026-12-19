@@ -1,6 +1,7 @@
 # SpellActivationOverlay 2.3.2
 @here I am pleased to announce the newest release of SpellActivationOverlay, version 2.3.2
 
+This release bumps TOC file for Forever PTR.
 ## Classes
 ### :hunter:  Hunter
 New Spell Alert:

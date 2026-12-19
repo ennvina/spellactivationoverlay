@@ -5,6 +5,8 @@
 Thank you to our amazing contributors for helping out. Thanks!
 - Vidget, KohtasLive and Narthe for suggesting spell alert shifts
 
+Bump in TOC file for Forever PTR
+
 Spell Alerts
 - Spell alerts can now be shifted from the center
 - This can be changed from the options panel: /sao

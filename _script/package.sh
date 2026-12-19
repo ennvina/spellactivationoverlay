@@ -594,7 +594,7 @@ cdup
 
 # Release forever version
 release_forever() {
-FOREVER_BUILD_VERSION=16001
+FOREVER_BUILD_VERSION="16001, 16002"
 mkproject forever "$FOREVER_BUILD_VERSION" 30c9d9 inv_catskybornemount_c60_blue 96 "Forever"
 
 #prunecopyright Cataclysm Pandaria Draenor
