@@ -1,5 +1,21 @@
 ## SpellActivationOverlay Changelog
 
+#### v3.2.3 (2026-12-xx)
+
+Thank you to our amazing contributors for helping out. Thanks!
+- Vidget, KohtasLive and Narthe for suggesting spell alert shifts
+
+Spell Alerts
+- Spell alerts can now be shifted from the center
+- This can be changed from the options panel: /sao
+- There are 2 new sliders: X Center and Y Center
+
+Miscellaneous
+- Texts related to spell alerts have been translated in the options panel
+- Previously, only a handful of texts were translated
+- Now, all texts should be translated, at least for spell alerts
+- Please report missing translations from the options panel, thank you :)
+
 #### v3.2.2 (2026-12-17)
 
 Thank you to our amazing contributors for helping out. Thanks!
