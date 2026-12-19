@@ -10,6 +10,8 @@ New Spell Alerts
 New Glowing Buttons
 - 
 ## Bug Fixes
+### :warrior:  Warrior
+Overpower could sometimes fail to trigger outside of Battle Stance (Forever)
 ## Known Limitations
 ## Miscellaneous
 All texts related to spell alerts have been translated in the options panel.
@@ -18,6 +20,7 @@ _Developer's Note: Previously, only a handful of texts were translated. Now, all
 ## Contributors
 Shout-out to our amazing contributors
 - Vidget, KohtasLive and Narthe for suggesting spell alert shifts
+- xh43k, Ryders and neydiki for reporting the Overpower issue
 Thanks!
 
 As always, the latest release is available on [CurseForge](https://www.curseforge.com/wow/addons/spellactivationoverlay) / [GitHub](https://github.com/ennvina/spellactivationoverlay/releases/latest) / [Discord](https://discord.com/channels/1013194771969355858/1379111832207228938)

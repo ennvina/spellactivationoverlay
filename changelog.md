@@ -4,6 +4,7 @@
 
 Thank you to our amazing contributors for helping out. Thanks!
 - Vidget, KohtasLive and Narthe for suggesting spell alert shifts
+- xh43k, Ryders and neydiki for reporting the Overpower issue
 
 Bump in TOC file for Forever PTR
 
@@ -11,6 +12,9 @@ Spell Alerts
 - Spell alerts can now be shifted from the center
 - This can be changed from the options panel: /sao
 - There are 2 new sliders: X Center and Y Center
+
+Bug Fixes
+- Warrior's Overpower could fail to trigger outside of Battle Stance (Forever)
 
 Miscellaneous
 - Texts related to spell alerts have been translated in the options panel
