@@ -549,3 +549,105 @@ function SAO:resetSettingsEnd()
     };
     return tr(resetSettingsEndTranslations);
 end
+
+-- Translate "Toggle Test"
+function SAO:toggleTestLabel()
+    local toggleTestLabelTranslations = {
+        ["en"] = "Toggle Test",
+        ["de"] = "Test umschalten",
+        ["fr"] = "Basculer le test",
+        ["es"] = "Alternar prueba",
+        ["ru"] = "Переключить тест",
+        ["it"] = "Attiva/Disattiva Test",
+        ["pt"] = "Alternar Teste",
+        ["ko"] = "테스트 전환",
+        ["zh"] = "切换测试",
+        ["zhTW"] = "切換測試",
+    };
+    return tr(toggleTestLabelTranslations);
+end
+
+-- Translate "New"
+function SAO:new()
+    local newTranslations = {
+        ["en"] = "New",
+        ["de"] = "Neu",
+        ["fr"] = "Nouveau",
+        ["es"] = "Nuevo",
+        ["ru"] = "Новый",
+        ["it"] = "Nuovo",
+        ["pt"] = "Novo",
+        ["ko"] = "새로운",
+        ["zh"] = "新的",
+        ["zhTW"] = "新的",
+    };
+    return tr(newTranslations);
+end
+
+-- Translate { "Scale Factor", "Offset" }
+function SAO:scaleOffset()
+    local scaleOffsetTranslations = {
+        ["en"] = { "Scale Factor", "Offset" },
+        ["de"] = { "Skalierungsfaktor", "Versatz" },
+        ["fr"] = { "Facteur d'échelle", "Décalage" },
+        ["es"] = { "Factor de escala", "Desplazamiento" },
+        ["ru"] = { "Масштаб", "Смещение" },
+        ["it"] = { "Fattore di scala", "Offset" },
+        ["pt"] = { "Fator de escala", "Deslocamento" },
+        ["ko"] = { "스케일 계수", "오프셋" },
+        ["zh"] = { "缩放因子", "偏移" },
+        ["zhTW"] = { "縮放因子", "偏移" },
+    };
+    return tr(scaleOffsetTranslations);
+end
+
+-- Translate { "X Center", "Y Center" }
+function SAO:xyCenter()
+    local xyCenterTranslations = {
+        ["en"] = { "X Center", "Y Center" },
+        ["de"] = { "X Zentrum", "Y Zentrum" },
+        ["fr"] = { "Centre X", "Centre Y" },
+        ["es"] = { "Centro X", "Centro Y" },
+        ["ru"] = { "Центр X", "Центр Y" },
+        ["it"] = { "Centro X", "Centro Y" },
+        ["pt"] = { "Centro X", "Centro Y" },
+        ["ko"] = { "X 중심", "Y 중심" },
+        ["zh"] = { "X 中心", "Y 中心" },
+        ["zhTW"] = { "X 中心", "Y 中心" },
+    };
+    return tr(xyCenterTranslations);
+end
+
+-- Translate { "Visual Countdown", "Text Size" }
+function SAO:countdownLabels()
+    local countdownLabelsTranslations = {
+        ["en"] = { "Visual Countdown", "Text Size" },
+        ["de"] = { "Visueller Countdown", "Textgröße" },
+        ["fr"] = { "Compte à rebours visuel", "Taille du texte" },
+        ["es"] = { "Cuenta regresiva visual", "Tamaño del texto" },
+        ["ru"] = { "Визуальный отсчет", "Размер текста" },
+        ["it"] = { "Conto alla rovescia visivo", "Dimensione del testo" },
+        ["pt"] = { "Contagem regressiva visual", "Tamanho do texto" },
+        ["ko"] = { "시각적 카운트다운", "텍스트 크기" },
+        ["zh"] = { "视觉倒计时", "文字大小" },
+        ["zhTW"] = { "視覺倒數", "文字大小" },
+    };
+    return tr(countdownLabelsTranslations);
+end
+
+-- Translate { "Up", "Down", "Left", "Right" }
+function SAO:directions()
+    local directionsTranslations = {
+        ["en"] = { "Up", "Down", "Left", "Right" },
+        ["de"] = { "Oben", "Unten", "Links", "Rechts" },
+        ["fr"] = { "Haut", "Bas", "Gauche", "Droite" },
+        ["es"] = { "Arriba", "Abajo", "Izquierda", "Derecha" },
+        ["ru"] = { "Вверх", "Вниз", "Влево", "Вправо" },
+        ["it"] = { "Su", "Giù", "Sinistra", "Destra" },
+        ["pt"] = { "Cima", "Baixo", "Esquerda", "Direita" },
+        ["ko"] = { "위", "아래", "왼쪽", "오른쪽" },
+        ["zh"] = { "上", "下", "左", "右" },
+        ["zhTW"] = { "上", "下", "左", "右" },
+    };
+    return tr(directionsTranslations);
+end

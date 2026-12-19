@@ -69,9 +69,33 @@
           </OnValueChanged>
         </Scripts>
       </Slider>
-      <Slider name="$parentSpellAlertVisualCountdownSlider" inherits="OptionsSliderTemplate">
+      <Slider name="$parentSpellAlertXCenterSlider" inherits="OptionsSliderTemplate">
         <Anchors>
           <Anchor point="TOPLEFT" relativeTo="$parentSpellAlertScaleSlider" relativePoint="BOTTOMLEFT" x="0" y="-32"/>
+        </Anchors>
+        <Scripts>
+          <OnValueChanged>
+            if (self.ApplyValueToEngine) then
+              self:ApplyValueToEngine(value);
+            end
+          </OnValueChanged>
+        </Scripts>
+      </Slider>
+      <Slider name="$parentSpellAlertYCenterSlider" inherits="OptionsSliderTemplate">
+        <Anchors>
+          <Anchor point="TOPLEFT" relativeTo="$parentSpellAlertXCenterSlider" relativePoint="TOPRIGHT" x="32" y="0"/>
+        </Anchors>
+        <Scripts>
+          <OnValueChanged>
+            if (self.ApplyValueToEngine) then
+              self:ApplyValueToEngine(value);
+            end
+          </OnValueChanged>
+        </Scripts>
+      </Slider>
+      <Slider name="$parentSpellAlertVisualCountdownSlider" inherits="OptionsSliderTemplate">
+        <Anchors>
+          <Anchor point="TOPLEFT" relativeTo="$parentSpellAlertXCenterSlider" relativePoint="BOTTOMLEFT" x="0" y="-32"/>
         </Anchors>
         <Scripts>
           <OnValueChanged>
@@ -124,7 +148,7 @@
       <Frame name="$parentSpellAlertVsGlowingButtonsDivider">
         <Size x="512" y="8"/>
         <Anchors>
-          <Anchor point="TOP" relativeTo="$parentSpellAlertSoundSlider" relativePoint="BOTTOM" x="0" y="-60"/>
+          <Anchor point="TOP" relativeTo="$parentSpellAlertSoundSlider" relativePoint="BOTTOM" x="0" y="-28"/>
           <Anchor point="LEFT" x="64" y="0"/>
         </Anchors>
         <Layers>
@@ -153,7 +177,7 @@
       </Button>
       <CheckButton name="$parentGlowingButtons" inherits="InterfaceOptionsCheckButtonTemplate">
         <Anchors>
-          <Anchor point="TOPLEFT" relativeTo="$parentSpellAlertSoundSlider" relativePoint="BOTTOMLEFT" x="0" y="-64"/>
+          <Anchor point="TOPLEFT" relativeTo="$parentSpellAlertSoundSlider" relativePoint="BOTTOMLEFT" x="0" y="-32"/>
         </Anchors>
         <Scripts>
           <PostClick>

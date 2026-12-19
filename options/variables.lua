@@ -23,6 +23,7 @@ end
 function SAO.ApplySpellAlertGeometry(self)
     SpellActivationOverlayAddonFrame.scale = SpellActivationOverlayDB.alert.scale;
     SpellActivationOverlayAddonFrame.offset = SpellActivationOverlayDB.alert.offset;
+    SpellActivationOverlayAddonFrame.center = SpellActivationOverlayDB.alert.center;
     SpellActivationOverlay_OnChangeGeometry(SpellActivationOverlayAddonFrame);
 end
 
