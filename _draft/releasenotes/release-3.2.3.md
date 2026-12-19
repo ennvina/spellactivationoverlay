@@ -1,5 +1,7 @@
 # SpellActivationOverlay 3.2.3
 @here I am pleased to announce the newest release of SpellActivationOverlay, version 3.2.3
+
+This release bumps TOC file for the Forever Public Test Realm.
 ## General
 ### Spell Alerts
 Spell alerts can now be shifted away from the center. There are 2 new sliders: X Center and Y Center. They are available from the options panel: `/sao`
