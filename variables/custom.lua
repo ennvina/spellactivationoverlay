@@ -404,14 +404,16 @@ SAO.VariableHelpers.custom = {
         }
     end,
 
-    createPropForOverpower = function(overpowerSpellIDs, maxDuration, mandatorySpellID)
+    createPropForOverpower = function(overpowerSpellIDs, maxDuration, mandatorySpellIDs)
         local overpowerMapOfSpellIDs = createMapOfSpellIDs(overpowerSpellIDs);
-        if not mandatorySpellID then
-            mandatorySpellID = overpowerSpellIDs[1]; -- Assume the first spell ID is the mandatory one if not provided
+        if not mandatorySpellIDs then
+            mandatorySpellIDs = overpowerSpellIDs; -- Assume mandatory spells are the same as overpower spells if not provided
         end
-        if not C_Spell.GetSpellInfo(mandatorySpellID) then --[[BEGIN_DEV_ONLY]]
-            SAO:Error(Module, "Invalid mandatory spell ID", tostring(mandatorySpellID));
-        end --[[END_DEV_ONLY]]
+        for _, mandatorySpellID in ipairs(mandatorySpellIDs) do
+            if not C_Spell.GetSpellInfo(mandatorySpellID) then --[[BEGIN_DEV_ONLY]]
+                SAO:Error(Module, "Invalid mandatory spell ID", tostring(mandatorySpellID));
+            end --[[END_DEV_ONLY]]
+        end
         return {
             isActivated = function(bucket, state)
                 return state.overpowered == true;
@@ -446,7 +448,13 @@ SAO.VariableHelpers.custom = {
 
                     state.nbComboPoints = nbComboPoints;
 
-                    local isMandatorySpellKnown = IsSpellKnownOrOverridesKnown == nil or IsSpellKnownOrOverridesKnown(mandatorySpellID);
+                    local isMandatorySpellKnown = false;
+                    for _, mandatorySpellID in ipairs(mandatorySpellIDs) do
+                        if IsSpellKnownOrOverridesKnown == nil or IsSpellKnownOrOverridesKnown(mandatorySpellID) then
+                            isMandatorySpellKnown = true; -- At least one mandatory spell is enough
+                            break;
+                        end
+                    end
                     if hasWonComboPoints and not isMandatorySpellKnown then
                         SAO:Debug(Module, "Combo points increased but mandatory spell not known");
                     end

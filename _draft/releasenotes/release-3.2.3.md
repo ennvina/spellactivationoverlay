@@ -10,6 +10,8 @@ New Spell Alerts
 New Glowing Buttons
 - 
 ## Bug Fixes
+### :warrior:  Warrior
+Overpower could sometimes fail to trigger outside of Battle Stance (Forever)
 ## Known Limitations
 ## Miscellaneous
 All texts related to spell alerts have been translated in the options panel.

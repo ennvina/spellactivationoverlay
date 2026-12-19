@@ -12,6 +12,9 @@ Spell Alerts
 - This can be changed from the options panel: /sao
 - There are 2 new sliders: X Center and Y Center
 
+Bug Fixes
+- Warrior's Overpower could fail to trigger outside of Battle Stance (Forever)
+
 Miscellaneous
 - Texts related to spell alerts have been translated in the options panel
 - Previously, only a handful of texts were translated
