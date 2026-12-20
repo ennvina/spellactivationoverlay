@@ -966,6 +966,9 @@ SAO.defaults = {
                 [7887] = { -- Overpower (Rank 2) (Forever)
                     [-1] = true,
                 },
+                [11584] = { -- Overpower (Rank 3) (Forever)
+                    [-1] = nil, -- Set to nil to simplify db migration - version 3.2.4, December 2026
+                },
                 [20007] = { -- Holy Strength (Forever)
                     [0] = true,
                 },
@@ -1015,6 +1018,9 @@ SAO.defaults = {
                 },
                 [7887] = { -- Overpower (Rank 2) (Forever)
                     [7384] = false,
+                },
+                [11584] = { -- Overpower (Rank 3) (Forever)
+                    [7384] =  nil, -- Set to nil to simplify db migration - version 3.2.4, December 2026
                 },
                 [6572] = { -- Revenge
                     [6572] = "stance:2", -- Revenge

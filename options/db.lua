@@ -206,6 +206,16 @@ local migrations = {
             end
         end
     end},
+
+    {"3.2.4", function(db)
+        if SAO.IsForever() then
+            local overpower = 7384; -- Rank 1
+            local overpowerRank2 = 7887;
+            local overpowerRank3 = 11584;
+            transferOption(db, "WARRIOR", "alert", overpowerRank2, -1, overpowerRank3, -1);
+            transferOption(db, "WARRIOR", "glow", overpowerRank2, overpower, overpowerRank3, overpower);
+        end
+    end}
 }
 
 -- Load database and use default values if needed

@@ -10,6 +10,12 @@ New Spell Alert for Item: Edward the Odd (Forever)
 - Paladin
 - Shaman
 
+Updated Spell Alert
+- Warrior's Overpower now has a dedicated option for Defensive Stance (Forever)
+
+Updated Glowing Button
+- Warrior's Overpower now has a dedicated option for Defensive Stance (Forever)
+
 #### v3.2.3 (2026-12-19)
 
 Thank you to our amazing contributors for helping out. Thanks!

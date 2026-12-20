@@ -11,6 +11,11 @@ New Spell Alert
 ### :shaman:  Shaman
 New Spell Alert
 - Item: Edward the Odd (Forever)
+### :warrior:  Warrior
+Updated Spell Alert
+- Overpower now has a dedicated option for Defensive Stance (Forever)
+Updated Glowing Button
+- Overpower now has a dedicated option for Defensive Stance (Forever)
 ## Bug Fixes
 ## Known Limitations
 ## Miscellaneous

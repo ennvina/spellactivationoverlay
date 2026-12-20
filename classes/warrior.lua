@@ -411,22 +411,46 @@ local function useOverpower()
             }
         );
 
-        SAO:CreateEffect(
-            "overpower_all_stances",
-            projectModernOverpower,
+        local createOverpowerForStances = function(name, spellID, stances)
+            local mainStance = stances[1];
+            SAO:CreateEffect(
+                name,
+                projectModernOverpower,
+                spellID,
+                "custom",
+                {
+                    actionUsable = true,
+                    action = overpower,
+
+                    useStance = true,
+                    stances = stances, -- Include Battel Stance to avoid duplicating options, assuming Warriors who want Zerk also want Battle
+
+                    button = { actionUsable = false, spellID = overpower, option = { hideTalentText = true, spellSubText = SAO:GetSpellName(mainStance) } },
+
+                    -- Same as "overpower" overlay but lower priority and desaturated
+                    overlay = { actionUsable = false, texture = "bandits_guile", position = "Top (CW)", scale = 1.2, alpha = 234, level = 4, desaturate = true, pulse = false, option = { subText = SAO:GetSpellName(mainStance) } },
+
+                    useCustom = true, -- Maybe unnecessary since we use the 'custom' class?
+                    custom = SAO.VariableHelpers.custom.createPropForOverpower(overpowerSpellIDs, overpowerTimeout),
+                }
+            );
+        end
+
+        createOverpowerForStances(
+            "overpower_zerk_stance",
             7887, -- Overpower (Rank 2) to avoid conflict
-            "custom",
             {
-                actionUsable = true,
-                action = overpower,
+                WARRIOR_STANCE_BERSERKER,
+                WARRIOR_STANCE_BATTLE -- Include Battle Stance to avoid duplicating options, assuming Warriors who want Zerk also want Battle
+            }
+        );
 
-                button = { actionUsable = false, spellID = overpower, option = { hideTalentText = true, spellSubText = SAO:OtherStances() } },
-
-                -- Same as "overpower" overlay but lower priority and desaturated
-                overlay = { actionUsable = false, texture = "bandits_guile", position = "Top (CW)", scale = 1.2, alpha = 234, level = 4, desaturate = true, pulse = false, option = { subText = SAO:OtherStances() } },
-
-                useCustom = true, -- Maybe unnecessary since we use the 'custom' class?
-                custom = SAO.VariableHelpers.custom.createPropForOverpower(overpowerSpellIDs, overpowerTimeout),
+        createOverpowerForStances(
+            "overpower_def_stance",
+            11584, -- Overpower (Rank 3) to avoid conflict
+            {
+                WARRIOR_STANCE_DEFENSIVE,
+                -- WARRIOR_STANCE_BATTLE -- Don't include Battle Stance to avoid duplicates with Zerk, assuming Warriors are unlikely to enable Def without Zerk
             }
         );
 
