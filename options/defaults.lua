@@ -70,6 +70,9 @@ SAO.defaults = {
                 [16870] = { -- Omen of Clarity
                     [0] = true,
                 },
+                [18803] = { -- Focus, a.k.a. Edward the Odd (Forever)
+                    [0] = true,
+                },
                 [20007] = { -- Holy Strength (Forever)
                     [0] = true,
                 },
@@ -416,6 +419,9 @@ SAO.defaults = {
         },
         ["PALADIN"] = {
             alert = {
+                [18803] = { -- Focus, a.k.a. Edward the Odd (Forever)
+                    [0] = true,
+                },
                 [20007] = { -- Holy Strength (Forever)
                     [0] = true,
                 },
@@ -720,6 +726,9 @@ SAO.defaults = {
             alert = {
                 [16246] = { -- Elemental Focus
                     [0] = SAO.IsProject(SAO.ERA + SAO.TBC + SAO.WRATH) and "echo_of_the_elements" or true,
+                },
+                [18803] = { -- Focus, a.k.a. Edward the Odd (Forever)
+                    [0] = true,
                 },
                 [20007] = { -- Holy Strength (Forever)
                     [0] = true,

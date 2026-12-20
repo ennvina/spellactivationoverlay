@@ -1,5 +1,15 @@
 ## SpellActivationOverlay Changelog
 
+#### v3.2.4 (2026-12-xx)
+
+Thank you to our amazing contributors for helping out. Thanks!
+- MrAngry(Chewie), Virelo and Jeronimo Valentin for suggesting Edward the Odd
+
+New Spell Alert for Item: Edward the Odd (Forever)
+- Druid
+- Paladin
+- Shaman
+
 #### v3.2.3 (2026-12-19)
 
 Thank you to our amazing contributors for helping out. Thanks!
