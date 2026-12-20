@@ -1,6 +1,5 @@
 # SpellActivationOverlay 3.2.4
 @here I am pleased to announce the newest release of SpellActivationOverlay, version 3.2.4
-## General
 ## Classes
 ### :druid:  Druid
 New Spell Alert
@@ -16,9 +15,6 @@ Updated Spell Alert
 - Overpower now has a dedicated option for Defensive Stance (Forever)
 Updated Glowing Button
 - Overpower now has a dedicated option for Defensive Stance (Forever)
-## Bug Fixes
-## Known Limitations
-## Miscellaneous
 ## Contributors
 Shout-out to our amazing contributors
 - MrAngry(Chewie), Virelo and Jeronimo Valentin for suggesting Edward the Odd

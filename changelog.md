@@ -1,6 +1,6 @@
 ## SpellActivationOverlay Changelog
 
-#### v3.2.4 (2026-12-xx)
+#### v3.2.4 (2026-12-20)
 
 Thank you to our amazing contributors for helping out. Thanks!
 - MrAngry(Chewie), Virelo and Jeronimo Valentin for suggesting Edward the Odd
