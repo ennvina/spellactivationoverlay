@@ -4,6 +4,7 @@
 
 Thank you to our amazing contributors for helping out. Thanks!
 - MrAngry(Chewie), Virelo and Jeronimo Valentin for suggesting Edward the Odd
+- Tachy for suggesting Overpower's Defensive stance option
 
 New Spell Alert for Item: Edward the Odd (Forever)
 - Druid

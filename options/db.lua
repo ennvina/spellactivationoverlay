@@ -215,7 +215,7 @@ local migrations = {
             transferOption(db, "WARRIOR", "alert", overpowerRank2, -1, overpowerRank3, -1);
             transferOption(db, "WARRIOR", "glow", overpowerRank2, overpower, overpowerRank3, overpower);
         end
-    end}
+    end},
 }
 
 -- Load database and use default values if needed
