@@ -11,8 +11,8 @@ function SAO.GetItemText(self, itemID)
     end
 end
 
-local function registerHealingTrance(self, label, spellID, itemID)
-    local itemTextFunc = function()
+local function generateItemTextFunc(self, itemID)
+    return function()
         local itemText = self:GetItemText(itemID);
         if itemText then
             -- If item is cached, return text immediately
@@ -26,6 +26,10 @@ local function registerHealingTrance(self, label, spellID, itemID)
             end
         end
     end;
+end
+
+local function registerHealingTrance(self, label, spellID, itemID)
+    local itemTextFunc = generateItemTextFunc(self, itemID);
 
     self:CreateEffect(
         label,
@@ -109,6 +113,28 @@ function SAO:CreateCrusaderEffect()
                 alpha = 200,
                 pulse = false,
                 option = { subText = WEAPON_ENCHANTMENT },
+            },
+        }
+    );
+end
+
+function SAO:CreateEdwardTheOddEffect()
+    local edwardTheOddItemID = 2243;
+    local itemTextFunc = generateItemTextFunc(self, edwardTheOddItemID);
+
+    self:CreateEffect(
+        "edward_the_odd",
+        SAO.FOREVER,
+        18803, -- Focus (buff)
+        "aura",
+        {
+            overlay = {
+                texture = SAO.Constants.OverlayGenericTextures.NextCast,
+                position = "Left + Right (Flipped)", outer = 0.9,
+                level = SAO.Constants.DefaultLevel + 2,
+                color = SAO.Constants.OverlayGenericColors.Haste,
+                pulse = false,
+                option = { subText = itemTextFunc },
             },
         }
     );

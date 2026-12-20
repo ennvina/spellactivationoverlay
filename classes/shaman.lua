@@ -458,6 +458,7 @@ local function registerClass(self)
     self:CreateRevelationEffect("revelation_shaman", 1323418); -- 1323418 Shaman buff
     self:CreateInsightEffect("insight_shaman");
     self:CreateCrusaderEffect();
+    self:CreateEdwardTheOddEffect();
 end
 
 local function loadOptions(self)
