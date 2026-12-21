@@ -1,5 +1,19 @@
 ## SpellActivationOverlay Changelog
 
+#### v3.2.5 (2026-12-xx)
+
+Thank you to our amazing contributors for helping out. Thanks!
+- stachelhaus for suggesting Blue Dragon
+
+New Spell Alert for Darkmoon Card: Blue Dragon (Forever)
+- Druid
+- Hunter
+- Mage
+- Paladin
+- Priest
+- Shaman
+- Warlock
+
 #### v3.2.4 (2026-12-20)
 
 Thank you to our amazing contributors for helping out. Thanks!
