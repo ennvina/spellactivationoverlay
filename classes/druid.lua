@@ -633,6 +633,7 @@ local function registerClass(self)
     SAO:CreateInsightEffect("insight_druid");
     SAO:CreateCrusaderEffect();
     SAO:CreateEdwardTheOddEffect();
+    SAO:CreateDarkmoonBlueDragonEffect();
 
     if self.IsProject(SAO.ERA + SAO.TBC + SAO.WRATH + SAO.CATA) then -- Pre-MoP
         -- Track Eclipses with a custom CLEU function, so that eclipses can coexist with Omen of Clarity

@@ -209,6 +209,7 @@
         "HEALER",
         "HEALTH_COST_PCT",
         "HOLY_POWER_COST",
+        "INVTYPE_TRINKET",
         "KBASE_RECENTLY_UPDATED",
         "LARGE",
         "LE_EXPANSION_LEVEL_CURRENT",

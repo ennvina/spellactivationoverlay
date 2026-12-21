@@ -587,11 +587,12 @@ local function registerClass(self)
     -- Talents
     useSelflessHealer();
 
-    -- Enchantments
+    -- Items / Enchantments
     SAO:CreateRevelationEffect("revelation_paladin", 1323419); -- 1323419 Paladin buff
     SAO:CreateInsightEffect("insight_paladin");
     SAO:CreateCrusaderEffect();
     SAO:CreateEdwardTheOddEffect();
+    SAO:CreateDarkmoonBlueDragonEffect();
 end
 
 local function loadOptions(self)

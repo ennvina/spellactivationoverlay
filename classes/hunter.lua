@@ -322,9 +322,10 @@ local function registerClass(self)
     -- Tier Sets
     useBurningAdrenaline(); -- T12 4pc
 
-    -- Enchantments
+    -- Items / Enchantments
     SAO:CreateRevelationEffect("revelation_hunter", 1323410); -- 1323410 Hunter buff
     SAO:CreateInsightEffect("insight_hunter");
+    SAO:CreateDarkmoonBlueDragonEffect();
 end
 
 SAO.Class["HUNTER"] = {
