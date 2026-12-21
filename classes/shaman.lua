@@ -459,6 +459,7 @@ local function registerClass(self)
     self:CreateInsightEffect("insight_shaman");
     self:CreateCrusaderEffect();
     self:CreateEdwardTheOddEffect();
+    self:CreateDarkmoonBlueDragonEffect();
 end
 
 local function loadOptions(self)

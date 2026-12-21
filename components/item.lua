@@ -139,3 +139,32 @@ function SAO:CreateEdwardTheOddEffect()
         }
     );
 end
+
+function SAO:CreateDarkmoonBlueDragonEffect()
+    local createOverlay = function(key, texture, alpha, level, option)
+        return {
+            key = key,
+            texture = texture,
+            position = "Left + Right (Flipped)",
+            outer = 0.9,
+            level = SAO.Constants.DefaultLevel + level,
+            alpha = alpha,
+            pulse = false,
+            text = not not option,
+            option = option,
+        }
+    end;
+
+    self:CreateEffect(
+        "darkmoon_blue_dragon",
+        SAO.FOREVER,
+        23684, -- Aura of the Blue Dragon (buff)
+        "aura",
+        {
+            overlays = {
+                createOverlay("base", "monk_tiger", 192, -3, { subText = INVTYPE_TRINKET }),
+                createOverlay("head", "blue_dragon", 128, -2, false),
+            },
+        }
+    );
+end

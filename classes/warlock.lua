@@ -600,9 +600,10 @@ local function registerClass(self)
     -- Tier 11
     useFelSpark(self);
 
-    -- Enchantments
+    -- Items / Enchantments
     self:CreateRevelationEffect("revelation_warlock", 1323392); -- 1323392 Warlock buff
     self:CreateInsightEffect("insight_warlock");
+    self:CreateDarkmoonBlueDragonEffect();
 end
 
 local function loadOptions(self)

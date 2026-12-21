@@ -76,6 +76,9 @@ SAO.defaults = {
                 [20007] = { -- Holy Strength (Forever)
                     [0] = true,
                 },
+                [23684] = { -- Aura of the Blue Dragon (Forever)
+                    [0] = true,
+                },
                 [135700] = { -- Omen of Clarity, Feral (Mists of Pandaria)
                     [0] = true,
                 },
@@ -193,6 +196,9 @@ SAO.defaults = {
                 [1495] = { -- Mongoose Bite (Forever, Era, TBC)
                     [0] = true, -- Mongoose Bite
                 },
+                [23684] = { -- Aura of the Blue Dragon (Forever)
+                    [0] = true,
+                },
                 [34026] = { -- Kill Command (TBC)
                     [0] = true, -- Kill Command
                 },
@@ -273,6 +279,9 @@ SAO.defaults = {
             alert = {
                 [12536] = { -- Arcane Concentration (Forever, Era - Cataclysm)
                     [0] = SAO.IsEra() and "genericarc_05" or false,
+                },
+                [23684] = { -- Aura of the Blue Dragon (Forever)
+                    [0] = true,
                 },
                 [79683] = { -- Arcane Missiles! (Cataclysm+)
                     [0] = true,
@@ -425,6 +434,9 @@ SAO.defaults = {
                 [20007] = { -- Holy Strength (Forever)
                     [0] = true,
                 },
+                [23684] = { -- Aura of the Blue Dragon (Forever)
+                    [0] = true,
+                },
                 [53672] = { -- Infusion of Light (Forever)
                     [0] = true,
                 },
@@ -553,6 +565,9 @@ SAO.defaults = {
                     [0] = false,
                 },
                 [15269] = {  -- Blackout (Forever)
+                    [0] = true,
+                },
+                [23684] = { -- Aura of the Blue Dragon (Forever)
                     [0] = true,
                 },
                 [27828] = {  -- Martyrdom (Forever)
@@ -733,6 +748,9 @@ SAO.defaults = {
                 [20007] = { -- Holy Strength (Forever)
                     [0] = true,
                 },
+                [23684] = { -- Aura of the Blue Dragon (Forever)
+                    [0] = true,
+                },
                 [27775] = { -- Representative spell ID of Stormstrike debuff (Forever)
                     [0] = true,
                 },
@@ -853,6 +871,9 @@ SAO.defaults = {
                     [0] = true,
                 },
                 [17941] = { -- Nightfall
+                    [0] = true,
+                },
+                [23684] = { -- Aura of the Blue Dragon (Forever)
                     [0] = true,
                 },
                 [34936] = { -- Backlash (TBC+)

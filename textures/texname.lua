@@ -15,6 +15,7 @@ local mapping =
     ["510822"] 	= "Berserk",
     ["511104"] 	= "Blood Boil",
     ["449487"] 	= "Blood Surge",
+    ["30000008"] 	= "Blue Dragon",
     ["449488"] 	= "Brain Freeze",
     ["603338"] 	= "Dark Tiger",
     ["461878"] 	= "Dark Transformation",

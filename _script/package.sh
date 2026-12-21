@@ -369,6 +369,7 @@ TEXTURES_NOT_FOR_WRATH=(
 arcane_missiles_1
 arcane_missiles_2
 arcane_missiles_3
+blue_dragon
 denounce_sword
 fulmination
 fury_of_stormrage_yellow
@@ -413,6 +414,7 @@ arcane_missiles_3
 art_of_war
 blood_surge
 daybreak
+blue_dragon
 denounce_sword
 fulmination
 fury_of_stormrage
@@ -469,6 +471,7 @@ TEXTURES_NOT_FOR_VANILLA=(
 art_of_war
 backlash
 daybreak
+blue_dragon
 denounce_sword
 fury_of_stormrage_yellow
 genericarc_04
@@ -505,6 +508,7 @@ TEXTURES_NOT_FOR_CATA=(
 arcane_missiles_1
 arcane_missiles_2
 arcane_missiles_3
+blue_dragon
 denounce_sword
 fury_of_stormrage_yellow
 maelstrom_weapon_6
@@ -542,6 +546,7 @@ TEXTURES_NOT_FOR_MOP=(
 arcane_missiles_1
 arcane_missiles_2
 arcane_missiles_3
+blue_dragon
 denounce_sword
 echo_of_the_elements
 maelstrom_weapon_6
@@ -572,6 +577,7 @@ mkproject retail "$RETAIL_BUILD_VERSION" 2266c5 inv_ability_voidweaverpriest_ent
 prunecopyright Pandaria Draenor
 
 TEXTURES_NOT_FOR_RETAIL=(
+blue_dragon
 denounce_sword
 fury_of_stormrage_yellow
 maelstrom_weapon_6
@@ -657,6 +663,7 @@ art_of_war
 bandits_guile
 blood_surge
 daybreak
+blue_dragon
 denounce_sword
 echo_of_the_elements
 eclipse_moon
