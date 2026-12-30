@@ -105,14 +105,17 @@ function SAO:CreateCrusaderEffect()
         20007, -- Holy Strength (buff)
         "aura",
         {
-            overlay = {
-                texture = "art_of_war",
-                position = "Left + Right (Flipped)", outer = 1,
-                level = SAO.Constants.DefaultLevel - 1,
-                color = SAO.Constants.OverlayGenericColors.Damage,
-                alpha = 200,
-                pulse = false,
-                option = { subText = WEAPON_ENCHANTMENT },
+            overlays = {
+                default = {
+                    texture = "art_of_war",
+                    outer = 1,
+                    level = SAO.Constants.DefaultLevel - 1,
+                    color = SAO.Constants.OverlayGenericColors.Damage,
+                    alpha = 200,
+                    pulse = false,
+                },
+                { position = "Left", option = { subText = WEAPON_ENCHANTMENT } },
+                { position = "Right (Flipped)", minInstances = 2, option = false }, -- Each weapon applies its own instance
             },
         }
     );
