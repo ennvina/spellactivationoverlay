@@ -46,6 +46,7 @@ local Module = "effect"
         pulse = true, -- Default is true
         text = true, -- Default is true
         key = nil, -- Default is nil
+        minInstances = 1, -- Default is 1; number of simultaneous instances of the aura required to show the overlay (aura containers only)
         option = { -- Default is true
             setupHash = "aura_stacks=any", -- Default is hash from overlay, must be built by Hash:toString()
             testHash = "aura_stacks=5", -- Default is nil, which defaults to setupHash, must be built by Hash:toString()
@@ -307,6 +308,7 @@ local function addOneOverlay(overlays, overlayConfig, project, default, triggers
         pulse = getValueOrDefault(overlayConfig.pulse, default.pulse),
         text = getValueOrDefault(overlayConfig.text, default.text),
         key = overlayConfig.key or default.key,
+        minInstances = overlayConfig.minInstances or default.minInstances,
         option = mergeOption(default.option, overlayConfig.option),
     }
 
@@ -759,6 +761,7 @@ local function RegisterNativeEffectNow(self, effect)
             local combatOnly = overlay.combatOnly == true or effect.combatOnly == true;
             local hash = overlay.hash;
             local key = overlay.key;
+            local minInstances = overlay.minInstances;
 
             local overlayPod = {
                 stacks = nil, -- Not set, to use hash instead
@@ -775,6 +778,7 @@ local function RegisterNativeEffectNow(self, effect)
                 text = text,
                 hash = hash,
                 key = key,
+                minInstances = minInstances,
             }
 
             self.BucketManager:addEffectOverlay(bucket, overlayPod);

@@ -354,6 +354,76 @@ SAO.VariableHelpers.custom = {
         }
     end,
 
+    -- Activated if the last Crusader proc came from the main hand, deactivated if it came from the off hand
+    createPropForCrusaderHand = function(procSpellID, enchantID, offHandSpellIDs, executeSpellIDs)
+        local offHandMapOfSpellIDs = createMapOfSpellIDs(offHandSpellIDs);
+        local executeMapOfSpellIDs = createMapOfSpellIDs(executeSpellIDs);
+        local MainHand, OffHand = 0, 1; -- Swing types; the other one is Ranged
+
+        local hasEnchant = function(inventorySlot)
+            local link = GetInventoryItemLink("player", inventorySlot);
+            return link ~= nil and tonumber(link:match("item:%d+:(%d+)")) == enchantID;
+        end;
+
+        local isMainHand = function(state)
+            local mainHandHasEnchant = hasEnchant(INVSLOT_MAINHAND);
+            if mainHandHasEnchant ~= hasEnchant(INVSLOT_OFFHAND) then
+                return mainHandHasEnchant; -- Only one weapon can proc
+            end
+            return state.procHand ~= OffHand; -- In doubt, assume the main hand
+        end;
+
+        return {
+            isActivated = function(bucket, state)
+                return isMainHand(state);
+            end,
+            events = {
+                --[[
+                    When both weapons have the enchant, the game does not tell which one triggered the proc. But the proc also heals the
+                    player, and this heal comes in the same frame as its hit. Track the following events:
+                    [{"UNIT_COMBAT", "player"}] to know when the player is healed
+                    ["PLAYER_SWING"] to know the hand of a swing, which comes right after its heal
+                    [{"UNIT_SPELLCAST_SUCCEEDED", "player"}] to know the hand of an ability, which comes right before its heal (right after for Execute)
+                    ["SPELL_UPDATE_COOLDOWN"] to know that the heal comes from the proc; the game sends it at the end of the frame
+                ]]
+                [{"UNIT_COMBAT", "player"}] = function(bucket, state, unitTarget, action)
+                    if issecretvalue and issecretvalue(action) then
+                        return;
+                    end
+                    if action == "HEAL" then
+                        state.healTime = GetTime();
+                        if state.abilityTime == state.healTime then
+                            state.healHand = state.abilityHand;
+                        end
+                    end
+                end,
+                ["PLAYER_SWING"] = function(bucket, state, swingDuration, swingType)
+                    if state.healTime == GetTime() and (swingType == MainHand or swingType == OffHand) then
+                        state.healTime = nil; -- A heal belongs to one swing only
+                        state.healHand = swingType;
+                    end
+                end,
+                [{"UNIT_SPELLCAST_SUCCEEDED", "player"}] = function(bucket, state, unitTarget, castGUID, spellID)
+                    if issecretvalue and issecretvalue(spellID) then
+                        return;
+                    end
+                    state.abilityTime = GetTime();
+                    state.abilityHand = offHandMapOfSpellIDs[spellID] and OffHand or MainHand;
+                    if state.healTime == GetTime() and executeMapOfSpellIDs[spellID] then
+                        state.healHand = state.abilityHand;
+                    end
+                end,
+                ["SPELL_UPDATE_COOLDOWN"] = function(bucket, state, spellID)
+                    if spellID == procSpellID then
+                        SAO:Trace(Module, "Crusader proc came from the "..(state.healHand == OffHand and "off" or "main").." hand");
+                        state.procHand = state.healHand;
+                        bucket:setCustom(isMainHand(state));
+                    end
+                end,
+            },
+        }
+    end,
+
     createPropForInstantCast = function(instantSpellID, nonInstantSpellID)
         local getCastTime = function(spellID)
             if C_Spell and C_Spell.GetSpellInfo then
