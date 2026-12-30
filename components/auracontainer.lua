@@ -5,6 +5,7 @@ local LoadAddOn = C_AddOns and C_AddOns.LoadAddOn or LoadAddOn
 
 local useAuraContainer = SAO.IsModern() and C_Secrets ~= nil and C_Secrets.GetSpellAuraSecrecy ~= nil
 local durationFormatter
+local hiddenInstanceSpacing = 10000 -- Far enough to push an aura button out of the screen
 
 local function traceBooleanChange(intro, oldValue, newValue, id) --[[BEGIN_DEV_ONLY]]
     if not SAO:HasTrace(Module) then
@@ -140,14 +141,16 @@ SAO.AuraContainerItem = {
             b = overlay.b,
             a = overlay.a,
             desaturate = overlay.desaturate,
+            minInstances = overlay.minInstances,
 
             -- Variables
             enabled = true, -- By default, the aura container item is enabled
             visible = true, -- By default, the aura container item is visible
             internallyEnabled = true, -- Whether the enable/visible state are applied internally
             internallySoundEnabled = true, -- Whether the sound state is applied internally
-            auraButtons = {}, -- Assigned below; there will be as many buttons as there are positions
+            auraButtons = {}, -- Assigned below; there will be as many buttons as there are positions, or a batch of buttons for a group
             slotKeys = {}, -- Assigned below; there will be as many slot keys as there are buttons
+            groupKey = nil, -- Assigned below, instead of slot keys, if the overlay requires several instances
             includeSpellIDs = { [overlay.spellID] = true } -- Assigned below; will include a.k.a. spell IDs as well
         }
 
@@ -173,9 +176,12 @@ SAO.AuraContainerItem = {
                 applications = options.nbAuraStacks,
             }
 
-            local auraButton = container:AddAuraSlot(slotKey, options.filterString, {
+            local auraOptions = {
                 templateNames = { "SAOAuraButtonTemplate" },
                 initializeFrame = function(auraButton)
+                    if item.groupKey then
+                        tinsert(item.auraButtons, auraButton)
+                    end
                     item:initializeAuraButton(auraButton, auraSlotOptions)
                 end,
                 sortMethod = AuraContainerSortMethod.ExpirationOnly,
@@ -183,10 +189,18 @@ SAO.AuraContainerItem = {
                 candidateFilters = {
                     includeSpellIDs = item.includeSpellIDs,
                 },
-            })
+            }
 
-            item.auraButtons[index] = auraButton
-            item.slotKeys[index] = slotKey
+            if item.minInstances > 1 then
+                -- A slot shows one instance at most, whereas a group shows one button per instance, side by side
+                item.groupKey = slotKey
+                auraOptions.maxFrameCount = item.minInstances
+                auraOptions.layout = { elementSpacing = hiddenInstanceSpacing }
+                container:AddAuraGroup(item.groupKey, options.filterString, auraOptions)
+            else
+                item.auraButtons[index] = container:AddAuraSlot(slotKey, options.filterString, auraOptions)
+                item.slotKeys[index] = slotKey
+            end
         end
 
         if item.useSound then
@@ -346,40 +360,41 @@ SAO.AuraContainerItem = {
     setButtonGeometry = function(self, auraButton, globalGeometry, position, countdownSettings)
         position = position and strupper(position)
         local info = positionInfo[position]
-        local parent = auraButton:GetParent()
+        local anchoredFrame = self.groupKey and self.container or auraButton -- In a group, the container places its buttons
+        local parent = anchoredFrame:GetParent()
         local width, height
         local longSide = globalGeometry.longSide
         local shortSide = globalGeometry.shortSide
         local outerSide = self.outer * shortSide * self.scale
 
-        auraButton:ClearAllPoints()
+        anchoredFrame:ClearAllPoints()
         if info and info.location == "CENTER" then
             width, height = longSide, longSide
-            auraButton:SetPoint("CENTER", parent, "CENTER", 0, 0)
+            anchoredFrame:SetPoint("CENTER", parent, "CENTER", 0, 0)
         elseif info and info.location == "LEFT" then
             width, height = shortSide, longSide
-            auraButton:SetPoint("RIGHT", parent, "LEFT", -outerSide, 0)
+            anchoredFrame:SetPoint("RIGHT", parent, "LEFT", -outerSide, 0)
         elseif info and info.location == "RIGHT" then
             width, height = shortSide, longSide
-            auraButton:SetPoint("LEFT", parent, "RIGHT", outerSide, 0)
+            anchoredFrame:SetPoint("LEFT", parent, "RIGHT", outerSide, 0)
         elseif info and info.location == "TOP" then
             width, height = longSide, shortSide
-            auraButton:SetPoint("BOTTOM", parent, "TOP", 0, outerSide)
+            anchoredFrame:SetPoint("BOTTOM", parent, "TOP", 0, outerSide)
         elseif info and info.location == "BOTTOM" then
             width, height = longSide, shortSide
-            auraButton:SetPoint("TOP", parent, "BOTTOM", 0, -outerSide)
+            anchoredFrame:SetPoint("TOP", parent, "BOTTOM", 0, -outerSide)
         elseif info and info.location == "TOPRIGHT" then
             width, height = shortSide, shortSide
-            auraButton:SetPoint("BOTTOMLEFT", parent, "TOPRIGHT", outerSide, outerSide)
+            anchoredFrame:SetPoint("BOTTOMLEFT", parent, "TOPRIGHT", outerSide, outerSide)
         elseif info and info.location == "TOPLEFT" then
             width, height = shortSide, shortSide
-            auraButton:SetPoint("BOTTOMRIGHT", parent, "TOPLEFT", -outerSide, outerSide)
+            anchoredFrame:SetPoint("BOTTOMRIGHT", parent, "TOPLEFT", -outerSide, outerSide)
         elseif info and info.location == "BOTTOMRIGHT" then
             width, height = shortSide, shortSide
-            auraButton:SetPoint("TOPLEFT", parent, "BOTTOMRIGHT", outerSide, -outerSide)
+            anchoredFrame:SetPoint("TOPLEFT", parent, "BOTTOMRIGHT", outerSide, -outerSide)
         elseif info and info.location == "BOTTOMLEFT" then
             width, height = shortSide, shortSide
-            auraButton:SetPoint("TOPRIGHT", parent, "BOTTOMLEFT", -outerSide, -outerSide)
+            anchoredFrame:SetPoint("TOPRIGHT", parent, "BOTTOMLEFT", -outerSide, -outerSide)
         else
             SAO:Warn(Module, "Unknown aura position is not supported: "..tostring(position)) --[[DEV_ONLY]]
             return
@@ -391,11 +406,16 @@ SAO.AuraContainerItem = {
         end
 
         auraButton:SetSize(width * self.scale, height * self.scale)
+
+        if self.groupKey then
+            -- Start off-screen, so that only the last button is seen, and only if there are enough instances
+            self.container:SetFlowLayoutPadding((1 - self.minInstances) * (width * self.scale + hiddenInstanceSpacing), 0, 0, 0)
+        end
     end,
 
     setGeometry = function(self, globalGeometry, countdownSettings)
         for index, auraButton in ipairs(self.auraButtons) do
-            self:setButtonGeometry(auraButton, globalGeometry, self.positions[index], countdownSettings)
+            self:setButtonGeometry(auraButton, globalGeometry, self.positions[index] or self.positions[1], countdownSettings)
         end
     end,
 
@@ -435,6 +455,9 @@ SAO.AuraContainerItem = {
 
         for _, slotKey in ipairs(self.slotKeys) do
             self.container:SetAuraSlotEnabled(slotKey, enabled)
+        end
+        if self.groupKey then
+            self.container:SetAuraGroupEnabled(self.groupKey, enabled)
         end
     end,
 
@@ -554,9 +577,6 @@ SAO.AuraContainer = {
             return nil
         end
 
-        local container = self:getOrCreateContainer(hashInfo)
-        assertsafe(container, "failed to get or create container in AuraContainer.registerOverlay of spell "..tostring(overlay.spellID))
-
         local id = ("container:"..hashInfo.container.key) ..
             ("_spell:"..overlay.spellID) ..
             ("_hash:"..tostring(overlay.hash)) ..
@@ -570,6 +590,17 @@ SAO.AuraContainer = {
             SAO:Error(Module, "Overlay already registered for id "..tostring(id))
             return
         end
+
+        if overlay.minInstances > 1 then
+            if #splitPositions(overlay.position) > 1 then
+                SAO:Error(Module, "Overlay requiring several instances must have a single position for id "..tostring(id))
+                return nil
+            end
+            hashInfo.container.key = id -- Layout is common to the whole container, hence the group needs its own
+        end
+
+        local container = self:getOrCreateContainer(hashInfo)
+        assertsafe(container, "failed to get or create container in AuraContainer.registerOverlay of spell "..tostring(overlay.spellID))
 
         local buttonOptions = hashInfo.item
         buttonOptions.globalGeometry = self.globalGeometry

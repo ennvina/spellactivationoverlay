@@ -112,6 +112,7 @@ SAO.Display = {
             -- Added for aura containers
             hash = overlay.hash,
             key = overlay.key,
+            minInstances = overlay.minInstances or 1,
             macroCondition = self.parent:craftMacroCondition(overlay.hash),
             auraContainerItem = nil, -- Possibly set below
         }
@@ -124,6 +125,9 @@ SAO.Display = {
         --[[BEGIN_DEV_ONLY]]
         if _overlay.spellID ~= self.spellID then
             SAO:Warn(Module, "Inconsistent spellID between display and overlay: "..tostring(self.spellID).." vs. "..tostring(_overlay.spellID));
+        end
+        if _overlay.minInstances > 1 and not _overlay.auraContainerItem then
+            SAO:Warn(Module, "Overlay of spell "..tostring(_overlay.spellID).." requires "..tostring(_overlay.minInstances).." instances, but instances are counted by aura containers only");
         end
         --[[END_DEV_ONLY]]
 
