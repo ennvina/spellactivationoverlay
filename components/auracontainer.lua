@@ -591,12 +591,16 @@ SAO.AuraContainer = {
             return
         end
 
+        local hasCustom = type(SAO.Hash.hasCustom) == 'function' and SAO.Hash:new(overlay.hash):hasCustom()
+
         if overlay.minInstances > 1 then
             if #splitPositions(overlay.position) > 1 then
                 SAO:Error(Module, "Overlay requiring several instances must have a single position for id "..tostring(id))
                 return nil
             end
             hashInfo.container.key = id -- Layout is common to the whole container, hence the group needs its own
+        elseif hasCustom then
+            hashInfo.container.key = id -- Showing or hiding an item rebuilds its whole container, hence do not disturb the other items
         end
 
         local container = self:getOrCreateContainer(hashInfo)
@@ -608,6 +612,10 @@ SAO.AuraContainer = {
         local button = SAO.AuraContainerItem:new(id, container, overlay, buttonOptions)
 
         self.items[id] = button
+
+        if hasCustom then
+            button:setVisible(false) -- The container does not know the custom state, hence wait for the display to show the item
+        end
 
         return button
     end,

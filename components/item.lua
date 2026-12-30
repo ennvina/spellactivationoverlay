@@ -99,12 +99,24 @@ function SAO:CreateInsightEffect(label)
 end
 
 function SAO:CreateCrusaderEffect()
+    local offHandStrikes = {
+        1329283, 1329549, -- Shank
+        399961, 1241588, 1241590, -- Second strike of Mutilate
+        1289695, -- Main Gauche
+        5938, -- Shiv
+        408507, -- Lava Lash
+    };
+    local executes = { 5308, 20658, 20660, 20661, 20662 };
+
     self:CreateEffect(
         "crusader_enchant",
         SAO.FOREVER,
         20007, -- Holy Strength (buff)
         "aura",
         {
+            custom = SAO.VariableHelpers.custom.createPropForCrusaderHand(20007, 1900, offHandStrikes, executes),
+            useCustom = true,
+            optionIndex = 0, -- Same option for both hands
             overlays = {
                 default = {
                     texture = "art_of_war",
@@ -114,8 +126,11 @@ function SAO:CreateCrusaderEffect()
                     alpha = 200,
                     pulse = false,
                 },
-                { position = "Left", option = { subText = WEAPON_ENCHANTMENT } },
-                { position = "Right (Flipped)", minInstances = 2, option = false }, -- Each weapon applies its own instance
+                -- Each weapon applies its own instance, and the last proc is the one which expires last
+                { customActivated = true, position = "Right (Flipped)", option = { subText = WEAPON_ENCHANTMENT } },
+                { customActivated = true, position = "Left", minInstances = 2, option = false },
+                { customActivated = false, position = "Left", option = false },
+                { customActivated = false, position = "Right (Flipped)", minInstances = 2, option = false },
             },
         }
     );
