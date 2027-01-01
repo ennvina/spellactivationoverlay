@@ -216,6 +216,18 @@ local migrations = {
             transferOption(db, "WARRIOR", "glow", overpowerRank2, overpower, overpowerRank3, overpower);
         end
     end},
+
+    {"3.2.6", function(db)
+        -- Forever Infusion of Light now tracks the actual proc buff
+        if SAO.IsForever() then
+            local paladin = db.classes and db.classes["PALADIN"];
+            local oldAlert = paladin and paladin.alert and paladin.alert[53672];
+            if oldAlert and type(oldAlert[0]) ~= 'nil' then
+                paladin.alert[437063] = paladin.alert[437063] or {};
+                paladin.alert[437063][0] = oldAlert[0];
+            end
+        end
+    end},
 }
 
 -- Load database and use default values if needed

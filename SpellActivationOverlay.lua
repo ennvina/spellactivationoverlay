@@ -402,7 +402,8 @@ function SpellActivationOverlay_ShowOverlay(self, spellID, texturePath, position
 	overlay.durationText:SetAlpha(overlay.alpha);
 	
 	overlay.animOut:Stop();	--In case we're in the process of animating this out.
-	if useSound and (autoPulse or forcePulsePlay) then
+	local alreadyShown = overlay:IsShown();
+	if useSound and (autoPulse or forcePulsePlay) and not alreadyShown then
 		overlay.soundHandle = SAO:PlaySpellAlertSound();
 	end
 	-- Circumvent a bug with pulse animations

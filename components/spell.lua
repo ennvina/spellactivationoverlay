@@ -1,7 +1,14 @@
 local AddonName, SAO = ...
 
 -- Optimize frequent calls
+local canaccessvalue = canaccessvalue;
 local GetSpellAuraSecrecy = C_Secrets and C_Secrets.GetSpellAuraSecrecy
+local function isAccessibleNumber(value)
+    if canaccessvalue and not canaccessvalue(value) then
+        return false;
+    end
+    return type(value) == 'number';
+end
 local GetSpellCooldownLegacy = GetSpellCooldown
 local GetSpellCooldownModern = C_Spell and C_Spell.GetSpellCooldown
 local GetSpellInfoLegacy = GetSpellInfo
@@ -220,10 +227,10 @@ function SAO.GetSpellEndTime(self, spellID, suggestedEndTime, extra)
         -- Search for direct spell, if available
         local duration, expirationTime = self:GetPlayerAuraDurationExpirationTimeBySpellIdOrName(spellID);
 
-        if type(duration) == 'number' and type(expirationTime) == 'number' then
+        if isAccessibleNumber(duration) and isAccessibleNumber(expirationTime) then
             local startTime, endTime = expirationTime-duration, expirationTime;
             return { startTime=startTime, endTime=endTime }
-        elseif type(expirationTime) == 'number' then
+        elseif isAccessibleNumber(expirationTime) then
             return expirationTime;
         end
 
@@ -232,13 +239,13 @@ function SAO.GetSpellEndTime(self, spellID, suggestedEndTime, extra)
         local bestResult;
         for _, akaSpellID in ipairs(SAO:GetAkaSpellIDsByEffectSpellID(spellID) or {}) do
             local duration, expirationTime = self:GetPlayerAuraDurationExpirationTimeBySpellIdOrName(akaSpellID);
-            if type(duration) == 'number' and type(expirationTime) == 'number' then
+            if isAccessibleNumber(duration) and isAccessibleNumber(expirationTime) then
                 local startTime, endTime = expirationTime-duration, expirationTime;
                 if expirationTime > highestExpirationTime then
                     highestExpirationTime = expirationTime;
                     bestResult = { startTime=startTime, endTime=endTime };
                 end
-            elseif type(expirationTime) == 'number' then
+            elseif isAccessibleNumber(expirationTime) then
                 if expirationTime > highestExpirationTime then
                     highestExpirationTime = expirationTime;
                     bestResult = expirationTime;
@@ -264,9 +271,10 @@ function SAO.GetSpellEndTime(self, spellID, suggestedEndTime, extra)
     end
     local bestResult;
     for _, aura in ipairs(auras) do
-        if type(aura.expirationTime) == 'number' then
+        if isAccessibleNumber(aura.expirationTime) then
             if aura.expirationTime > (bestResult and bestResult.endTime or 0) then
-                bestResult = { startTime = aura.expirationTime-aura.duration, endTime = aura.expirationTime };
+                local startTime = isAccessibleNumber(aura.duration) and (aura.expirationTime-aura.duration) or nil;
+                bestResult = { startTime = startTime, endTime = aura.expirationTime };
             end
         end
     end

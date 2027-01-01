@@ -23,6 +23,13 @@ local GetAuraDataBySpellName = C_UnitAuras and C_UnitAuras.GetAuraDataBySpellNam
 local GetPlayerAuraBySpellID = C_UnitAuras and C_UnitAuras.GetPlayerAuraBySpellID
 local GetUnitAuraInstanceIDs = C_UnitAuras and C_UnitAuras.GetUnitAuraInstanceIDs
 local GetAuraDataByAuraInstanceID = C_UnitAuras and C_UnitAuras.GetAuraDataByAuraInstanceID
+local canaccessvalue = canaccessvalue;
+local function accessibleAuraTimes(duration, expirationTime)
+    if canaccessvalue and (not canaccessvalue(duration) or not canaccessvalue(expirationTime)) then
+        return nil, nil;
+    end
+    return duration, expirationTime;
+end
 
 local canUseModernTalentAPI = not SAO.IsTitan() -- Enforce using legacy talent API for Titan Reforged: Wrath
 
@@ -354,24 +361,24 @@ function SAO:GetPlayerAuraDurationExpirationTimeBySpellIdOrName(spellIdOrName)
                 aura = GetAuraDataBySpellName("player", spellIdOrName, "HARMFUL");
             end
             if aura then
-                return aura.duration, aura.expirationTime;
+                return accessibleAuraTimes(aura.duration, aura.expirationTime);
             end
         else
             local exists, _, _, _, duration, expirationTime = FindPlayerAuraByName(spellIdOrName);
             if exists then
-                return duration, expirationTime;
+                return accessibleAuraTimes(duration, expirationTime);
             end
         end
     elseif type(spellIdOrName) == 'number' and not self:IsFakeSpell(spellIdOrName) then -- Don't look for fake spells
         if GetPlayerAuraBySpellID then
             local aura = GetPlayerAuraBySpellID(spellIdOrName);
             if aura then
-                return aura.duration, aura.expirationTime;
+                return accessibleAuraTimes(aura.duration, aura.expirationTime);
             end
         else
             local exists, _, _, _, duration, expirationTime = FindPlayerAuraByID(spellIdOrName);
             if exists then
-                return duration, expirationTime;
+                return accessibleAuraTimes(duration, expirationTime);
             end
         end
     end

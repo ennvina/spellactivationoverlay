@@ -277,8 +277,13 @@ SAO.Display = {
     refresh = function(self)
         SAO:Debug(Module, "Refreshing aura of "..self.spellID.." "..SAO:GetSpellName(self.spellID, ""));
 
-        local extra = self:getExtra();
-        SAO:RefreshOverlayTimer(self.spellID, nil, extra);
+        if self.status == 'hard' or self.status == 'soft' then
+            -- Re-show the overlay in case its timer already expired while the aura is still active
+            self:showOverlays();
+        else
+            local extra = self:getExtra();
+            SAO:RefreshOverlayTimer(self.spellID, nil, extra);
+        end
     end,
 
     --[[
